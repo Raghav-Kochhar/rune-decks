@@ -10,6 +10,12 @@
 
 ![Rune Deck cover](docs/01-cover.png)
 
+## Demo
+
+<video src="https://github.com/user-attachments/assets/9be64a59-0763-4638-be12-d2f5a35dbf65" controls></video>
+
+_111-second tour (`docs/demo.mp4`). The [3-minute flagship showcase](docs/everything-demo.mp4) covers all 30 layouts and all four themes._
+
 ## Why Rune Deck
 
 Most presentation tools have two renderers (screen and export) and no way to prove a slide fits before a human sees it. Rune Deck compiles one typed `deck.json` through one native pipeline with no web view and no freeform pixel coordinates:
@@ -81,6 +87,17 @@ cargo run --bin deck -- app
 - **Portable outputs:** Incremental 1920x1080 PNGs + `manifest.json` (BLAKE3 hashes), byte-identical cross-platform selectable vector PDFs (`krilla` + `parley`), single-file interactive HTML (overview, notes, audio), `--narrate` TTS/VTT/FFmpeg pipeline, and reproducible store-only ZIP bundles (`deck bundle`).
 
 ![Brand kit cover](docs/brand.png)
+
+## Layout gallery
+
+| Code, diffs & highlights | Data-bound charts | Native Mermaid |
+| :---: | :---: | :---: |
+| ![Code slide with filename and highlight](docs/code-filename.png) | ![Data-bound donut chart](docs/donut.png) | ![Native Mermaid diagram](docs/mermaid.png) |
+| **Code, diffs & highlights** | **Data-bound charts** | **Native Mermaid** |
+| ![Unified diff](docs/unified-diff.png) | ![Rich inline text](docs/rich.png) | ![LaTeX math](docs/math.png) |
+| **Unified diffs** | **Rich inline text** | **LaTeX math** |
+| ![Interactive overview grid](docs/overview.png) | ![Light theme](docs/light.png) | ![Brand kit](docs/brand.png) |
+| **Overview grid** | **Light theme** | **Brand kit** |
 
 ## Agent CLI
 

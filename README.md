@@ -1,6 +1,5 @@
 # Rune Deck
 
-[![Linux headless CI](https://github.com/Raghav-Kochhar/rune-decks/actions/workflows/linux-headless.yml/badge.svg)](https://github.com/Raghav-Kochhar/rune-decks/actions/workflows/linux-headless.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Rust](https://img.shields.io/badge/Rust-2024-orange.svg)
 

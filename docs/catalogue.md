@@ -245,17 +245,15 @@ Review rounds in the same Gemini conversation drove:
   `note` support, rhythm rules and budget reporting), `benchmarks/golden-rfc.md` +
   `golden-deck.json`, the fresh-agent `benchmarks/agent-smoke-deck.json` + `scripts/agent-smoke.sh`
   smoke gate, and `scripts/install.sh` / `scripts/install.ps1` prebuilt release installers.
-- Linux headless CI: `.github/workflows/linux-headless.yml` runs fmt, `cargo test --locked`,
-  release builds and `scripts/linux-headless.sh` on Ubuntu 24.04 with Xvfb + Lavapipe and no
-  system fonts; it gates strict/rhythm checks, deterministic vector PDFs against checked-in
-  BLAKE3 goldens (`scripts/vector-pdf-goldens.txt`), a native headless snapshot, Unicode inline
-  math copy and exit-1 inline-markup violations, builds the local Linux release archive, then
-  gates cold-start installer verification and the fresh-agent smoke deck before uploading the
-  Linux binaries and evidence. Cross-platform determinism uses registered app fonts with system
-  fonts disabled, explicit deck font families in every runtime, and `libm` trig/power for
-  chart/background geometry; a Linux Docker run (Xvfb + Lavapipe, no fonts) matches Windows
-  vector PDF BLAKE3 hashes for customize, inline-math, brand and RTL decks and produces
-  identical `deck inspect` rects.
+- Linux headless verification: `scripts/linux-headless.sh` runs strict/rhythm checks,
+  deterministic vector PDFs against checked-in BLAKE3 goldens (`scripts/vector-pdf-goldens.txt`),
+  a native headless snapshot, Unicode inline math copy and exit-1 inline-markup violations;
+  `scripts/cold-start-verify.sh` and `scripts/agent-smoke.sh` verify the release archive install,
+  tampered-archive rejection and fresh-agent smoke deck locally. Cross-platform determinism uses
+  registered app fonts with system fonts disabled, explicit deck font families in every runtime,
+  and `libm` trig/power for chart/background geometry; a fontless Linux Docker run (Xvfb +
+  Lavapipe) matches Windows vector PDF BLAKE3 hashes for customize, inline-math, brand and RTL
+  decks and produces identical `deck inspect` rects.
 - Flagship showcase video: [docs/everything-demo.mp4](docs/everything-demo.mp4), 191.75s at
   1920x1080 60fps, recorded by `scripts/record-everything.sh` from `examples/everything-deck.json`
   and the example decks; covers all 30 layouts, four themes, charts, diagrams, math, code, data,
@@ -280,7 +278,7 @@ deck bundle               deterministic archives, assets + include fragments + b
 deck release              SHA256SUMS verifies
 scripts/cross-gpu.ps1     9/9 slides within delta 4 (Intel UHD vs WARP)
 scripts/upgrade-rune.ps1  pin and goldens self-check passed
-scripts/linux-headless.sh Linux workflow + goldens validated with actionlint and local script dry-run
+scripts/linux-headless.sh Linux headless checks + vector PDF goldens verified in fontless Docker
 Linux (Docker, Xvfb+Lavapipe, no fonts)  release build passed checks, deterministic vector PDFs, goldens match Windows, snapshot ok
 cold-start install       verified SHA256SUMS (outer + inner), tampered archive rejected, architecture-rfc strict check + vector PDF ok
 fresh-agent smoke        SKILL.md + release binaries authored 6-slide deck: strict+rhythm 0 findings, vector PDF ok

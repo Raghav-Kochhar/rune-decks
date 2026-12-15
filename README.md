@@ -86,8 +86,6 @@ cargo run --bin deck -- app
 - **Themes, brand kits & composition:** 4 WCAG AA presets (`dark`, `paper`, `light`, `high-contrast`), per-deck/per-slide `style` cascade (`theme`, `accent`, `chrome`, `background`, `transition`, `reveal_style`, `dir`), external `brand-kit.json` (custom `.ttf`/`.otf` font packs, logo, footer label), `vars` (`{{name}}`), sandboxed `include` fragments, and audience `tags` / `variants`.
 - **Portable outputs:** Incremental 1920x1080 PNGs + `manifest.json` (BLAKE3 hashes), byte-identical cross-platform selectable vector PDFs (`krilla` + `parley`), single-file interactive HTML (overview, notes, audio), `--narrate` TTS/VTT/FFmpeg pipeline, and reproducible store-only ZIP bundles (`deck bundle`).
 
-![Brand kit cover](docs/brand.png)
-
 ## Layout gallery
 
 | Code, diffs & highlights | Data-bound charts | Native Mermaid |

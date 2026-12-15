@@ -1,26 +1,28 @@
-# Rune Deck agent skill
+# Rune Deck Agent Skill
 
-Rune Deck is an agents-only presentation system: one `deck.json` renders deterministically to
-PNG, vector PDF, single-file HTML, narrated video timelines and shareable bundles. Every layout
-is budget-checked before pixels are written. Release archives contain one self-contained
-executable, `deck` (`deck.exe` on Windows): it is the agent CLI, the native presenter/renderer
-and the CI gate (`deck check`). `deck app` launches the presenter or Rune headless tooling
-(`--snap`, `--video`, `--script`, `--scene`, ...).
+Rune Deck compiles one declarative `deck.json` into 1080p PNGs, selectable vector PDFs, single-file HTML, narrated video timelines, and native GPU playback. Every slide is checked against content, contrast, and containment budgets before output is written.
 
-## Fast loop
+Release archives ship a single self-contained binary: `deck` (`deck.exe` on Windows). It handles the agent CLI, CI contract (`deck check`), and native renderer (`deck app` / `deck present`, plus Rune headless flags like `--snap`, `--video`, `--script`, `--scene`).
+
+---
+
+## Core Authoring Loop
 
 ```sh
-deck init deck.json --template technical   # or architecture-rfc, qbr, product-launch, exec, postmortem
-deck budgets --json                         # machine-readable limits, layouts and languages
-deck check deck.json --json                 # exit 0 clean, 1 content violations, 2 malformed
-deck patch deck.json --patch change.json    # RFC 6902 JSON Patch, validated before writing
-deck build deck.json --out dist --json      # PNGs + manifest.json
+deck init deck.json --template architecture-rfc   # technical|exec|postmortem|architecture-rfc|qbr|product-launch
+deck schema --list                                # compact index of all 30 layouts and 10 panes
+deck schema --layout bento                        # scoped JSON Schema (or --pane callout)
+deck budgets --layout code --json                 # artboard, margins, and metadata for one layout
+deck check deck.json --strict --rhythm --json     # 0 clean | 1 violations | 2 malformed
+deck patch deck.json --patch change.json          # RFC 6902 patch (or --slide N --set slide.json)
+deck build deck.json --out dist --json            # incremental PNGs + manifest.json
 ```
 
-Read `violations[].pointer`, `hint` and `rule_id` from `deck check --json` and patch the exact
-field. Do not guess coordinates: layouts are typed and content-budgeted.
+When `deck check --json` exits `1`, read `violations[].pointer`, `hint`, and `rule_id` (plus `source_file` and `source_pointer` on included fragments) and patch the exact field. Never guess pixel coordinates. Per-layout limits (title/body widths, pane spans, line counts) surface as `deck check` violations with pointers.
 
-## Useful build modes
+---
+
+## Common Build & Verification Commands
 
 ```sh
 deck build deck.json --out dist --pdf --pdf-mode vector
@@ -28,67 +30,48 @@ deck build deck.json --out dist --themes paper,dark,brand-kit.json
 deck build deck.json --out dist --html --single-file
 deck build deck.json --out dist --include-tags core,exec
 deck build deck.json --out dist --narrate --tts-cmd "tts-cli --out {out}"
+deck build --batch decks/ --out dist --jobs 4
 deck diff base.json head.json --max-changed-slides 1 --out-diffs diffs --json
+deck import notes.md --out deck.json --check
+deck text deck.json --json                        # review plain copy and notes without vision tokens
+deck inspect deck.json --json                     # element tree, rects, and roles
+deck bundle deck.json --out dist/bundle.zip       # self-contained reproducible archive
+deck mcp                                          # stdio MCP server
 ```
 
-## Slide contract
+---
 
-- Supported layouts: `cover statement bullets code compare table bars line image quote agenda
-  timeline kpi_grid diagram math media donut stacked area heatmap waterfall mermaid section stat
-  flow split bento cards matrix_2x2 end`.
-- Data slides (`table`, `bars`, `line`, `stat`) accept `data: {src, filter, sort, limit, columns,
-  fresh_within_secs}` and `assert: [{expr, message}]` evaluated with Rhai against `rows`.
-- `split` slides place two panes from an allowlist: `code bullets bars line table mermaid image
-  kpi_grid stat` with a `ratio` such as `45:55`.
-- Decks use `"schema_version": "1.0"` (legacy `"version": 1` still loads and canonicalizes on
-  `deck fmt`/`deck migrate`). Release archives install with `scripts/install.sh` or
-  `scripts/install.ps1`, which verify the archive and extracted files against `SHA256SUMS`.
-- Any slide accepts `tags` and `variants.<tag>` overlays; select them with `--include-tags` and
-  `--exclude-tags`.
-- Any deck/slide accepts `style` overrides: `theme` (preset), `accent` (`#RRGGBB`, contrast
-  checked), `chrome` (`full|minimal|none`), `background` (`dots|grid|tint` + optional colour and
-  opacity), `transition` (`slide|fade|push|none`), `reveal_style` (`instant|fade_up`) and `dir`
-  (`auto|ltr|rtl`; `auto` follows first strong Arabic/Hebrew text, titles and bullets mirror in
-  RTL; inline tokens and mixed directional phrases stay isolated, code and page counters stay
-  LTR). See `examples/customize-deck.json` and `examples/rtl-deck.json`.
-- Brand kits can bundle `fonts: { display, body, mono }` with relative `.ttf`/`.otf` paths
-  (4 MiB max per face; family names are read from the font) for custom deck typography. Latin
-  brand faces must cover the typographic punctuation used on a slide (`· — … → ↑ ↓`) or
-  `deck check` reports a `content/missing_glyph` violation instead of silently falling back.
-- Deck `vars` fill `{{name}}` placeholders (built-ins: `title`, `theme`, `version`,
-  `slide_count`); `{"include": "shared/slide.json"}` splices a sandboxed slide fragment (optional
-  `id_prefix`). Violations on included slides add `source_file` and `source_pointer` pointing
-  at the fragment location to patch; `deck bundle` packs the included fragment files too.
-- `bento` places 1-8 typed panes on an integer grid: `title`, optional `cols` 6-12, `rows` 3-8,
-  `cells: [{col, row, col_span, row_span, pane}]` (1-based, no overlap; code/table/mermaid need
-  >=5x3, line >=4x3, all others >=3x2).
-- `cards` flows 2-6 items `{icon, title, body, tone, badge, featured}` in one or two rows.
-- `matrix_2x2` takes `x_axis` [low, high], `y_axis` [low, high], 4 `quadrants` [TL,TR,BL,BR] and
-  1-8 `items` `{label, x, y, tone}` with x/y in 0..1.
-- Split and bento panes may also use `{"type":"callout","tone","icon","title","body"}`; rich text
-  everywhere (cover lines, titles and body copy) accepts `[badge:LABEL|tone]`, `[icon:name|tone]`
-  and inline `$math$` (`tone`: accent, neutral, good, bad; icon names are Lucide names with
-  nearest-name suggestions on typos). Inline `$...$` TeX becomes Unicode math copy in STIX Two
-  Math (scripts, `\frac`, `\sqrt`, Greek/operators, `\mathbb` alphabets). Invalid TeX and
-  unknown `[icon:name]` tokens are exit-1 `deck check` violations (`content/invalid_math` /
-  `content/unknown_icon`) with exact JSON pointers and include `source_file` / `source_pointer`;
-  `\$` and backtick code spans stay literal.
-- Speaker notes go in `notes` on every slide; on-slide captions use `note` where the layout
-  supports it (`statement`, `code`, `compare`, data/chart layouts, `quote`, `agenda`, `timeline`,
-  `kpi_grid`, `diagram`, `math`, `media`, `mermaid`, `section`, `flow`, `split`, `bento`,
-  `cards`, `matrix_2x2`; `cover`, `bullets` and `end` do not accept `note`, and only `cover`
-  has `meta`). Every data assertion failure and stale source is a `deck check` violation with a
-  JSON pointer and stable `rule_id`.
+## Schema & Layout Contract
 
-## Rules of thumb
+- **Schema version & length:** Use `"schema_version": "1.0"` (legacy `"version": 1` loads and canonicalizes via `deck fmt` / `deck migrate`). Decks have no hard 18-slide limit; `"max_slides"` is optional, and the overview grid paginates at 18 cards per page. Release archives install with `scripts/install.sh` or `scripts/install.ps1`, which verify the archive and extracted files against `SHA256SUMS`.
+- **30 layouts:** `cover`, `section`, `statement`, `bullets`, `code`, `compare`, `table`, `bars`, `line`, `donut`, `stacked`, `area`, `heatmap`, `waterfall`, `stat`, `quote`, `agenda`, `timeline`, `kpi_grid`, `cards`, `matrix_2x2`, `flow`, `diagram`, `mermaid`, `math`, `image`, `media`, `split`, `bento`, `end`.
+- **Composed panes (`split` & `bento`):**
+  - Shared pane allowlist: `code`, `bullets`, `bars`, `line`, `table`, `mermaid`, `image`, `kpi_grid`, `stat`, `callout`.
+  - `split`: two side-by-side panes with a `ratio` like `"45:55"`.
+  - `bento`: `title`, optional `cols` (`6..=12`, default `12`), `rows` (`3..=8`, default `6`), and `1..=8` non-overlapping 1-based `cells: [{col, row, col_span, row_span, pane}]`. Minimum spans: `code`/`table`/`mermaid` `>= 5x3`, `line` `>= 4x3`, all others `>= 3x2`.
+  - `callout` pane: `{"type": "callout", "tone": "neutral|accent|good|bad", "icon": "lucide-name", "title": "...", "body": "..."}`.
+- **Executive layouts:**
+  - `cards`: `2..=6` items `{icon, title, body, tone, badge, featured}` in 1 or 2 rows.
+  - `matrix_2x2`: `x_axis: [low, high]`, `y_axis: [low, high]`, 4 `quadrants: [TL, TR, BL, BR]`, `1..=8` `items: [{label, x, y, tone}]` with `x`/`y` in `0..=1`.
+- **Data binding & assertions:** `table`, `bars`, `line`, and `stat` accept `data: {src, filter, sort, limit, columns, fresh_within_secs}` (sandboxed CSV/JSON) and `assert: [{expr, message}]` evaluated with Rhai against `rows`. Failures emit exit-1 violations (`data/assertion_failed`, `data/stale`).
+- **Style cascade (deck or slide):** `style` accepts `theme` (`dark|paper|light|high-contrast` or relative brand-kit path), `accent` (`#RRGGBB`, WCAG AA gated), `chrome` (`full|minimal|none`), `background` (`dots|grid|tint` plus optional colour and opacity), `transition` (`slide|fade|push|none`), `reveal_style` (`instant|fade_up`), and `dir` (`auto|ltr|rtl`). `dir: auto` follows the first strong Arabic/Hebrew character; code panels and page counters stay LTR islands, and mixed-direction phrases stay isolated.
+- **Brand kits:** Set `"theme": "brand-kit.json"` to override tokens, logo, `footer_label`, and `fonts: {display, body, mono}` (sandboxed `.ttf`/`.otf`, 4 MiB max per face, family names read from the font). Latin brand faces must cover used typographic punctuation (`· — … → ↑ ↓`) or fail with `content/missing_glyph` (exit `1`).
+- **Variables, includes & variants:**
+  - `vars` substitutes `{{name}}` (built-ins: `title`, `theme`, `version`, `slide_count`).
+  - `{"include": "shared/slide.json", "id_prefix": "..."}` splices sandboxed fragments; `deck bundle` packs them automatically.
+  - Any slide accepts `tags` and `variants.<tag>` overlays filtered with `--include-tags` / `--exclude-tags`.
+- **Rich inline text (cover lines, titles, body):** `**bold**`, `_italic_`, `` `code` ``, `[label](url)`, `[badge:LABEL|tone]`, `[icon:name|tone]` (Lucide icons with typo suggestions), `$math$` (STIX Two Math: scripts, fractions, roots, Greek/operators, `\mathbb` alphabets), and `[^1]` footer footnotes. Tones: `accent`, `neutral`, `good`, `bad`. Invalid TeX (`content/invalid_math`) and unknown icons (`content/unknown_icon`) exit `1` with JSON pointers; `\$` and backtick spans stay literal.
+- **Notes vs. captions vs. metadata:**
+  - `notes` (non-rendered speaker notes) works on **every** slide.
+  - `note` (on-slide caption) works on all layouts **except** `cover`, `bullets`, and `end`.
+  - `meta` works **only** on `cover`.
 
-1. Prefer one idea per slide and keep titles under 60 characters.
-2. Put speaker copy in `notes`; the layout budget only measures what the audience reads.
-3. Run `deck check --strict --rhythm --json` before calling a deck done; rhythm flags three or
-   more consecutive body slides of the same layout and requires the last slide to be `end`.
-4. Use `deck schema --list` or `deck schema --layout NAME` / `--pane NAME` for scoped schema
-   lookups, and `deck budgets --layout NAME --json` for one layout; `deck budgets --json` reports
-   artboard, content margins, supported layouts/languages/themes and optional `max_slides`, while
-   per-layout limits (title/body widths, pane spans, line counts) surface as `deck check`
-   violations with pointers.
-5. Use `model` in `deck text --json` to review copy and notes without vision tokens.
+---
+
+## Authoring Rules of Thumb
+
+1. Keep one clear idea per slide and aim for titles under 60 characters.
+2. Put spoken commentary in `notes`; layout budgets only measure on-slide copy.
+3. Always run `deck check --strict --rhythm --json` before finishing—rhythm flags 3+ consecutive body slides of the same layout and requires the final slide to be `end`.
+4. Pull only the schema you need (`deck schema --list`, `--layout NAME`, `--pane NAME`, `deck budgets --layout NAME --json`) to keep context small.
+5. Inspect copy with `deck text --json` and geometry with `deck inspect --json` before spending vision tokens on PNGs.

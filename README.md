@@ -11,7 +11,7 @@
 
 ## Demo
 
-<video src="https://github.com/user-attachments/assets/9be64a59-0763-4638-be12-d2f5a35dbf65" controls></video>
+https://github.com/user-attachments/assets/9be64a59-0763-4638-be12-d2f5a35dbf65
 
 _111-second tour (`docs/demo.mp4`). The [3-minute flagship showcase](docs/everything-demo.mp4) covers all 30 layouts and all four themes._
 

@@ -2,7 +2,7 @@
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
 
-$root = Split-Path -Parent $PSScriptRoot
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $exe = Join-Path $root "target\debug\deck.exe"
 if (-not (Test-Path $exe)) {
     throw "build first: cargo build --bin deck (missing $exe)"

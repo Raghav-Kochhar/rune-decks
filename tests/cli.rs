@@ -1272,6 +1272,78 @@ stderr: {}",
 }
 
 #[test]
+fn schema_and_budgets_support_scoped_agent_lookups() {
+    let exe = env!("CARGO_BIN_EXE_deck");
+    let full = Command::new(exe).arg("schema").output().unwrap();
+    assert!(full.status.success());
+
+    let list = Command::new(exe)
+        .args(["schema", "--list"])
+        .output()
+        .unwrap();
+    assert!(list.status.success());
+    assert!(
+        list.stdout.len() * 10 < full.stdout.len(),
+        "schema --list should be much smaller than the full schema"
+    );
+    let index: Value = serde_json::from_slice(&list.stdout).expect("schema index JSON");
+    assert_eq!(index["schema_version"], "1.0");
+    assert_eq!(
+        index["layouts"]["cover"],
+        json!(["type", "kicker", "title", "lead", "meta"])
+    );
+    assert_eq!(index["panes"]["callout"], json!(["type", "title", "body"]));
+
+    let layout = Command::new(exe)
+        .args(["schema", "--layout", "code"])
+        .output()
+        .unwrap();
+    assert!(layout.status.success());
+    assert!(layout.stdout.len() < full.stdout.len() / 4);
+    let schema: Value = serde_json::from_slice(&layout.stdout).unwrap();
+    assert_eq!(schema["properties"]["type"]["const"], "code");
+    assert!(schema["properties"]["code"].is_object());
+    assert!(schema["$defs"].is_object());
+
+    let pane = Command::new(exe)
+        .args(["schema", "--pane", "callout"])
+        .output()
+        .unwrap();
+    assert!(pane.status.success());
+    let schema: Value = serde_json::from_slice(&pane.stdout).unwrap();
+    assert_eq!(schema["properties"]["type"]["const"], "callout");
+
+    let unknown = Command::new(exe)
+        .args(["schema", "--layout", "nope"])
+        .output()
+        .unwrap();
+    assert_eq!(unknown.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&unknown.stderr).contains("unknown layout `nope`"));
+
+    let budgets = Command::new(exe)
+        .args(["budgets", "--layout", "code", "--json"])
+        .output()
+        .unwrap();
+    assert!(budgets.status.success());
+    let budgets: Value = serde_json::from_slice(&budgets.stdout).unwrap();
+    assert_eq!(budgets["layouts"], json!(["code"]));
+
+    let bad_budget = Command::new(exe)
+        .args(["budgets", "--layout", "nope", "--json"])
+        .output()
+        .unwrap();
+    assert_eq!(bad_budget.status.code(), Some(2));
+    let err: Value = serde_json::from_slice(&bad_budget.stdout).unwrap();
+    assert_eq!(err["ok"], false);
+    assert!(
+        err["error"]
+            .as_str()
+            .unwrap()
+            .contains("unknown layout `nope`")
+    );
+}
+
+#[test]
 fn v10_cli_contract_fixtures_are_frozen() {
     let exe = env!("CARGO_BIN_EXE_deck");
     let root = env!("CARGO_MANIFEST_DIR");

@@ -11,7 +11,7 @@ mkdir -p "$OUT"
 CAP="--fps 60 --video-fps 60 --size 1280x720 --scale 1.5 --keys bottom --keys-theme light"
 
 # 1) Paper demo deck (42 s)
-DECK_FILE=examples/demo-deck.json "$APP" app --script scripts/demo.json \
+DECK_FILE=examples/demo-deck.json "$APP" app --script scripts/playback/demo.json \
   --video "$OUT/demo-seg1.mp4" $CAP --duration 42
 
 # 2) Chapter cards (0.8 s each; dark, high-contrast, dark, light, paper)
@@ -27,28 +27,28 @@ DECK_FILE=examples/chapters-deck.json DECK_THEME=paper DECK_SLIDE=5 "$APP" app \
   --video "$OUT/demo-ch5.mp4" --fps 60 --video-fps 60 --size 1280x720 --scale 1.5 --duration 0.8
 
 # 3) Brand kit deck (9 s)
-DECK_FILE=examples/brand-deck.json "$APP" app --script scripts/demo-brand.json \
+DECK_FILE=examples/brand-deck.json "$APP" app --script scripts/playback/demo-brand.json \
   --video "$OUT/demo-seg2.mp4" $CAP --duration 9
 
 # 4) Dark theme mini-tour (3.6 s)
-DECK_FILE=examples/exec-deck.json DECK_THEME=dark "$APP" app --script scripts/demo-dark.json \
+DECK_FILE=examples/exec-deck.json DECK_THEME=dark "$APP" app --script scripts/playback/demo-dark.json \
   --video "$OUT/demo-dark.mp4" $CAP --duration 3.6
 
 # 5) Media deck (18 s)
-DECK_FILE=examples/media-deck.json "$APP" app --script scripts/media-demo.json \
+DECK_FILE=examples/media-deck.json "$APP" app --script scripts/playback/media-demo.json \
   --video "$OUT/demo-seg3.mp4" $CAP --duration 18
 cp "$OUT/demo-seg3.mp4" docs/media-demo.mp4
 
 # 6) Split layouts in the light theme (12 s)
-DECK_FILE=examples/split-deck.json "$APP" app --script scripts/demo-light.json \
+DECK_FILE=examples/split-deck.json "$APP" app --script scripts/playback/demo-light.json \
   --video "$OUT/demo-light.mp4" $CAP --duration 12
 
 # 7) Variables, includes, bento grids, cards, matrix and style overrides (22.5 s)
-DECK_FILE=examples/customize-deck.json "$APP" app --script scripts/demo-customize.json \
+DECK_FILE=examples/customize-deck.json "$APP" app --script scripts/playback/demo-customize.json \
   --video "$OUT/demo-customize.mp4" $CAP --duration 22.5
 
 # 8) Showcase deck (74 s)
-DECK_FILE=examples/showcase-deck.json "$APP" app --script scripts/showcase.json \
+DECK_FILE=examples/showcase-deck.json "$APP" app --script scripts/playback/showcase.json \
   --video docs/showcase-demo.mp4 $CAP --duration 74
 
 # 9) Concatenate the eleven 1920x1080 segments into the 111.1 s tour.

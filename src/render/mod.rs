@@ -14,7 +14,7 @@ mod data;
 pub(crate) mod geometry;
 mod matrix;
 mod media;
-mod split;
+mod panes;
 mod text_slides;
 
 use bento::*;
@@ -23,7 +23,7 @@ use chrome::*;
 use data::*;
 use matrix::*;
 use media::*;
-use split::*;
+use panes::*;
 use text_slides::*;
 
 pub fn view(s: &State, cx: &mut Cx<State>) -> El {

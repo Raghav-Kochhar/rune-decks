@@ -4,7 +4,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $rune = (Resolve-Path (Join-Path $root '..\rune-src')).Path
 $deck = Join-Path $root 'examples\agent-deck.json'
 $deckExe = Join-Path $root 'target\debug\deck.exe'

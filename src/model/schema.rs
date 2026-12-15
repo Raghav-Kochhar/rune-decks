@@ -10,11 +10,145 @@ use crate::model::style::StyleFile;
 use crate::model::{
     leak, leak_nodes, leak_rows, leak_series, leak_steps, leak_strings, leak_table,
 };
-use serde_json::Value;
+use serde_json::{Value, json};
 
 /// The JSON Schema generated from the typed deck model with `schemars`.
 pub fn schema() -> Value {
     serde_json::to_value(schemars::schema_for!(DeckFile)).expect("deck schema serializes")
+}
+
+fn variant_for<'a>(
+    defs: &'a serde_json::Map<String, Value>,
+    def: &str,
+    name: &str,
+) -> Option<&'a Value> {
+    defs.get(def)?
+        .get("oneOf")?
+        .as_array()?
+        .iter()
+        .find(|variant| {
+            variant
+                .pointer("/properties/type/const")
+                .and_then(Value::as_str)
+                == Some(name)
+        })
+}
+
+fn collect_ref_defs(
+    value: &Value,
+    source: &serde_json::Map<String, Value>,
+    out: &mut std::collections::BTreeMap<String, Value>,
+) {
+    match value {
+        Value::Object(map) => {
+            for (key, child) in map {
+                if key == "$ref" {
+                    if let Some(name) = child
+                        .as_str()
+                        .and_then(|reference| reference.strip_prefix("#/$defs/"))
+                    {
+                        if !out.contains_key(name) {
+                            if let Some(def) = source.get(name) {
+                                out.insert(name.to_string(), def.clone());
+                                collect_ref_defs(def, source, out);
+                            }
+                        }
+                    }
+                } else {
+                    collect_ref_defs(child, source, out);
+                }
+            }
+        }
+        Value::Array(items) => {
+            for item in items {
+                collect_ref_defs(item, source, out);
+            }
+        }
+        _ => {}
+    }
+}
+
+fn scoped_variant(def: &str, kind: &str, name: &str) -> Result<Value, String> {
+    let full = schema();
+    let defs = full
+        .get("$defs")
+        .and_then(Value::as_object)
+        .ok_or_else(|| "generated schema has no $defs".to_string())?;
+    let variant = variant_for(defs, def, name).ok_or_else(|| {
+        format!("unknown {kind} `{name}`; run `deck schema --list` for available names")
+    })?;
+    let mut required_defs = std::collections::BTreeMap::new();
+    collect_ref_defs(variant, defs, &mut required_defs);
+    let mut root = serde_json::Map::new();
+    if let Some(meta) = full.get("$schema") {
+        root.insert("$schema".to_string(), meta.clone());
+    }
+    root.insert(
+        "title".to_string(),
+        Value::String(format!("Rune Deck {kind}: {name}")),
+    );
+    root.insert(
+        "$defs".to_string(),
+        Value::Object(required_defs.into_iter().collect()),
+    );
+    if let Value::Object(fields) = variant.clone() {
+        for (key, value) in fields {
+            root.insert(key, value);
+        }
+    }
+    Ok(Value::Object(root))
+}
+
+/// JSON Schema for one layout variant from `SlideFile`, with only the definitions it needs.
+pub fn schema_for_layout(name: &str) -> Result<Value, String> {
+    scoped_variant("SlideFile", "layout", name)
+}
+
+/// JSON Schema for one pane variant from `PaneFile`, with only the definitions it needs.
+pub fn schema_for_pane(name: &str) -> Result<Value, String> {
+    scoped_variant("PaneFile", "pane", name)
+}
+
+/// A compact index of layout and pane names with their required fields.
+pub fn schema_index() -> Value {
+    let full = schema();
+    let defs = full.get("$defs").and_then(Value::as_object);
+    let index_group = |def: &str, defs: &serde_json::Map<String, Value>| -> Value {
+        let mut group = serde_json::Map::new();
+        if let Some(variants) = defs
+            .get(def)
+            .and_then(|value| value.get("oneOf"))
+            .and_then(Value::as_array)
+        {
+            for variant in variants {
+                let Some(name) = variant
+                    .pointer("/properties/type/const")
+                    .and_then(Value::as_str)
+                else {
+                    continue;
+                };
+                let required: Vec<Value> = variant
+                    .get("required")
+                    .and_then(Value::as_array)
+                    .cloned()
+                    .unwrap_or_default();
+                group.insert(name.to_string(), Value::Array(required));
+            }
+        }
+        Value::Object(group)
+    };
+    let (layouts, panes) = match defs {
+        Some(defs) => (
+            index_group("SlideFile", defs),
+            index_group("PaneFile", defs),
+        ),
+        None => (json!({}), json!({})),
+    };
+    json!({
+        "schema_version": crate::deck::SCHEMA_VERSION,
+        "layouts": layouts,
+        "panes": panes,
+    })
 }
 
 pub fn parse_ratio(ratio: &str) -> Result<u8, String> {
@@ -116,7 +250,7 @@ pub(crate) struct DeckFile {
     /// Deck-wide style cascade defaults (theme, accent, chrome, background).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(crate) style: Option<StyleFile>,
-    /// An author-chosen limit below the renderer's hard cap, so a team can enforce a length.
+    /// An optional author-chosen maximum slide count, so a team can enforce a length.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(crate) max_slides: Option<usize>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]

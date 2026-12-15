@@ -1,8 +1,7 @@
-//! Deck model: schema, data binding, validation, patching and migration.
+//! Deck model: schema, data binding, validation, patching and style cascade.
 
 pub mod data_bind;
 pub mod expand;
-pub mod migrate;
 pub mod patch;
 pub mod schema;
 pub mod style;

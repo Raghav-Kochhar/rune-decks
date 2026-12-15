@@ -8,16 +8,30 @@ use crate::theme::{self, Pal};
 /// The slide picker: every slide as a card, the highlighted one ringed in the accent.
 pub(super) fn overview(s: &State, pal: &Pal) -> El {
     let selected = s.overview.unwrap_or(s.idx);
+    let total = s.deck.slides.len();
+    let page_start = (selected / crate::OVERVIEW_PAGE_SIZE) * crate::OVERVIEW_PAGE_SIZE;
+    let page_end = (page_start + crate::OVERVIEW_PAGE_SIZE).min(total);
     let mut grid = col().gap(14.0).items_center();
-    let mut first = 0;
-    while first < s.deck.slides.len() {
+    let mut first = page_start;
+    while first < page_end {
         let mut row = row().gap(14.0);
-        for i in first..(first + 3).min(s.deck.slides.len()) {
+        for i in first..(first + 3).min(page_end) {
             row = row.child(overview_card(s.deck, i, i == selected, pal));
         }
         grid = grid.child(row);
         first += 3;
     }
+    let hint = if total > crate::OVERVIEW_PAGE_SIZE {
+        let page = page_start / crate::OVERVIEW_PAGE_SIZE + 1;
+        let pages = total.div_ceil(crate::OVERVIEW_PAGE_SIZE);
+        format!(
+            "Slides {}-{} of {total}   Page {page} / {pages}   Arrows select   Enter opens   Esc closes",
+            page_start + 1,
+            page_end
+        )
+    } else {
+        "Arrows select   Enter opens   Esc closes".to_string()
+    };
     el().absolute(0.0, 0.0)
         .size(W, H)
         .child(el().absolute(0.0, 0.0).size(W, H).fill(pal.bg))
@@ -31,11 +45,9 @@ pub(super) fn overview(s: &State, pal: &Pal) -> El {
                 .child(grid),
         )
         .child(
-            row().absolute(theme::MARGIN_X, 24.0).child(
-                text("Arrows select   Enter opens   Esc closes")
-                    .font(theme::SMALL)
-                    .color(pal.dim),
-            ),
+            row()
+                .absolute(theme::MARGIN_X, 24.0)
+                .child(text(hint).font(theme::SMALL).color(pal.dim)),
         )
 }
 

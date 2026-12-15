@@ -5,7 +5,6 @@ edition = "2024"
 license = "MIT"
 authors = ["Raghav Kochhar"]
 repository = "https://github.com/Raghav-Kochhar/rune-decks"
-homepage = "https://github.com/Raghav-Kochhar/rune-decks"
 readme = "README.md"
 description = "A native technical presentation app built on Rune"
 
@@ -134,10 +133,12 @@ default-features = false
 features = ["std", "variable-fonts"]
 
 [dependencies.rune-highlights]
-path = "../rune-src/crates/rune-highlights"
+git = "https://github.com/anomalyco/rune"
+rev = "9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776"
 
 [dependencies.rune-mermaid]
-path = "../rune-src/crates/rune-mermaid"
+git = "https://github.com/anomalyco/rune"
+rev = "9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776"
 
 [dependencies]
 base64 = { version = "0.23.1", default-features = false, features = ["alloc"] }
@@ -145,7 +146,7 @@ clap = { version = "4.6.10", default-features = false, features = ["std", "deriv
 csv = "1.4.0"
 json-patch = { version = "6.0.0", default-features = false }
 rhai = { version = "1.27.0", default-features = false }
-rune = { path = "../rune-src/crates/rune", default-features = false, features = [
+rune = { git = "https://github.com/anomalyco/rune", rev = "9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776", default-features = false, features = [
     "accessibility",
     "png",
     "media",
@@ -158,13 +159,13 @@ schemars = { version = "1.2.3", default-features = false, features = ["derive", 
 strsim = "0.11.1"
 
 # Rune patches vendored crates. Cargo does not inherit `[patch]` from a dependency, so every app
-# that builds Rune repeats them at its workspace root, pinned to the same source.
+# that builds Rune repeats them at its workspace root, pinned to the same git URL and revision.
 [patch.crates-io]
-wgpu-hal = { path = "../rune-src/vendor/wgpu-hal" }
-naga = { path = "../rune-src/vendor/naga" }
-winit = { path = "../rune-src/vendor/winit" }
-sctk-adwaita = { path = "../rune-src/vendor/sctk-adwaita" }
-parley_engine = { path = "../rune-src/vendor/parley_engine" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776" }
 
 # Dependencies at opt-level 2: layout, text shaping and the GPU stack are unusably slow in a debug
 # build, while this crate stays fast to rebuild.

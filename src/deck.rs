@@ -3195,10 +3195,6 @@ pub fn builtin() -> &'static Deck {
     &BUILTIN
 }
 
-/// The overview fits eighteen cards (six rows of three); larger decks are rejected rather than
-/// silently drawing a card off the artboard.
-pub const MAX_SLIDES: usize = 18;
-
 static LOADED: OnceLock<Result<&'static Deck, String>> = OnceLock::new();
 
 /// The deck the process runs on: `DECK_FILE`, else `./deck.json`, else the built-in deck.
@@ -3264,10 +3260,8 @@ impl Deck {
             return Err("the deck has no slides".into());
         }
         if let Some(cap) = file.max_slides {
-            if !(1..=MAX_SLIDES).contains(&cap) {
-                return Err(format!(
-                    "max_slides must be between 1 and {MAX_SLIDES}, got {cap}"
-                ));
+            if cap == 0 {
+                return Err("max_slides must be at least 1, got 0".into());
             }
             if file.slides.len() > cap {
                 return Err(format!(
@@ -3275,12 +3269,6 @@ impl Deck {
                     file.slides.len()
                 ));
             }
-        }
-        if file.slides.len() > MAX_SLIDES {
-            return Err(format!(
-                "this version renders at most {MAX_SLIDES} slides; the deck has {}",
-                file.slides.len()
-            ));
         }
         let slide_count = file.slides.len();
         origins.resize(slide_count, SlideOrigin::default());
@@ -3969,12 +3957,13 @@ mod structure_tests {
     }
 
     #[test]
-    fn a_deck_over_the_overview_limit_is_rejected() {
-        let slides: Vec<String> = (0..19)
+    fn a_deck_larger_than_one_overview_page_is_accepted() {
+        let slides: Vec<String> = (0..24)
             .map(|i| format!(r#"{{"type":"stat","value":"{i}","label":"l","note":"n"}}"#))
             .collect();
-        let err = Deck::parse(&format!(r#"{{"slides":[{}]}}"#, slides.join(","))).unwrap_err();
-        assert!(err.contains("at most 18 slides"), "{err}");
+        let deck = Deck::parse(&format!(r#"{{"slides":[{}]}}"#, slides.join(",")))
+            .expect("large decks are paginated, not rejected");
+        assert_eq!(deck.slides.len(), 24);
     }
 
     #[test]
@@ -4243,11 +4232,10 @@ mod cap_tests {
     }
 
     #[test]
-    fn the_cap_cannot_exceed_the_renderer_or_be_zero() {
-        let err = Deck::parse(&deck_text(19, 1)).unwrap_err();
-        assert!(err.contains("between 1 and 18"), "{err}");
+    fn the_cap_cannot_be_zero_and_large_decks_are_allowed() {
         let err = Deck::parse(&deck_text(0, 1)).unwrap_err();
-        assert!(err.contains("between 1 and 18"), "{err}");
+        assert!(err.contains("at least 1"), "{err}");
+        assert!(Deck::parse(&deck_text(24, 24)).is_ok());
     }
 }
 

@@ -60,7 +60,7 @@
     "matrix_2x2",
     "end"
   ],
-  "max_slides": 18,
+  "max_slides": null,
   "rune_rev": "9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776",
   "schema_version": "1.0",
   "themes": [

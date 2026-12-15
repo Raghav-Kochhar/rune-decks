@@ -26,20 +26,19 @@ pub mod rich;
 pub mod sha256;
 pub mod theme;
 pub mod theme_file;
-pub mod view;
 pub mod zip;
 
 pub use deck::{H, W};
-pub use view::{view, view_audit};
+pub use render::{view, view_audit};
 
 pub const TITLE: &str = "Rune Deck";
 
 /// Every face the app ships: Inter weights, IBM Plex Mono, Lucide icons and STIX Two Math.
 pub const EMBEDDED_FONTS: &[&[u8]] = &[
-    include_bytes!("../../rune-src/crates/rune/assets/Inter-Regular.ttf"),
-    include_bytes!("../../rune-src/crates/rune/assets/Inter-Medium.ttf"),
-    include_bytes!("../../rune-src/crates/rune/assets/Inter-SemiBold.ttf"),
-    include_bytes!("../../rune-src/crates/rune/assets/IBMPlexMono-Regular.ttf"),
+    include_bytes!("../assets/Inter-Regular.ttf"),
+    include_bytes!("../assets/Inter-Medium.ttf"),
+    include_bytes!("../assets/Inter-SemiBold.ttf"),
+    include_bytes!("../assets/IBMPlexMono-Regular.ttf"),
     lucide_icons::LUCIDE_FONT_BYTES,
     latex_rust::STIX_TWO_MATH_OTF,
     include_bytes!("../assets/DejaVuSans.ttf"),
@@ -112,6 +111,9 @@ pub struct State {
 
 /// Cards per row in the overview grid.
 pub const OVERVIEW_COLS: isize = 3;
+
+/// Cards shown on one overview page (six rows of three).
+pub const OVERVIEW_PAGE_SIZE: usize = 18;
 
 impl Default for State {
     fn default() -> Self {

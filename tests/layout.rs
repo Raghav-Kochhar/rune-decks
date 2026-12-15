@@ -552,6 +552,40 @@ fn the_overview_mounts_every_card_inside_the_artboard() {
 }
 
 #[test]
+fn overview_paginates_decks_larger_than_eighteen_slides() {
+    let slides: Vec<String> = (0..24)
+        .map(|i| format!(r#"{{"type":"statement","lines":["Slide {i}"],"note":"One line"}}"#))
+        .collect();
+    let text = format!(
+        r#"{{"version":1,"title":"Large","slides":[{}]}}"#,
+        slides.join(",")
+    );
+    let deck: &'static rune_deck::deck::Deck =
+        Box::leak(Box::new(rune_deck::deck::Deck::parse(&text).unwrap()));
+    let mut rt = Runtime::new(
+        State {
+            overview: Some(20),
+            ..State::with_deck(deck, 20)
+        },
+        view,
+        (W, H),
+        Env::new(true, 1.0),
+    );
+    rt.frame(0.0);
+    assert!(rt.presented("ov-card-0").is_none(), "first page is hidden");
+    for i in 18..24 {
+        let (r, _) = rt
+            .presented(&format!("ov-card-{i}"))
+            .unwrap_or_else(|| panic!("overview card {i} missing on page two"));
+        assert!(
+            r[0] >= -0.5 && r[1] >= -0.5 && r[0] + r[2] <= W + 0.5 && r[1] + r[3] <= H + 0.5,
+            "card {i} leaves the artboard: {r:?}"
+        );
+    }
+    assert!(rt.presented("ov-card-23").is_some());
+}
+
+#[test]
 fn a_closed_overview_has_no_cards() {
     let mut rt = Runtime::new(State::at(0), view, (W, H), Env::new(true, 1.0));
     rt.frame(0.0);

@@ -5,11 +5,11 @@ use std::process::Command;
 use std::time::SystemTime;
 
 use crate::cli::{
-    CheckArgs, DiffArgs, FmtArgs, InspectArgs, JsonArgs, ListArgs, PatchArgs, PathArgs, fail,
-    load_filtered,
+    BudgetsArgs, CheckArgs, DiffArgs, FmtArgs, InspectArgs, ListArgs, PatchArgs, PathArgs,
+    SchemaArgs, fail, load_filtered,
 };
 use crate::contract;
-use crate::deck::{Deck, MAX_SLIDES, RUNE_REV, SCHEMA_VERSION};
+use crate::deck::{Deck, RUNE_REV, SCHEMA_VERSION};
 use crate::{H, W, theme};
 use serde_json::{Value, json};
 pub(crate) fn check(args: CheckArgs) -> i32 {
@@ -182,15 +182,76 @@ pub(crate) fn text(args: ListArgs) -> i32 {
     0
 }
 
-pub(crate) fn schema() -> i32 {
-    println!(
-        "{}",
-        serde_json::to_string_pretty(&crate::deck::schema()).expect("schema serializes")
-    );
+pub(crate) fn schema(args: SchemaArgs) -> i32 {
+    let value = if args.list {
+        crate::model::schema::schema_index()
+    } else if let Some(name) = args.layout.as_deref() {
+        match crate::model::schema::schema_for_layout(name) {
+            Ok(value) => value,
+            Err(e) => return fail(false, &e),
+        }
+    } else if let Some(name) = args.pane.as_deref() {
+        match crate::model::schema::schema_for_pane(name) {
+            Ok(value) => value,
+            Err(e) => return fail(false, &e),
+        }
+    } else {
+        crate::deck::schema()
+    };
+    let scoped = args.list || args.layout.is_some() || args.pane.is_some();
+    let text = if scoped {
+        serde_json::to_string(&value).expect("schema serializes")
+    } else {
+        serde_json::to_string_pretty(&value).expect("schema serializes")
+    };
+    println!("{text}");
     0
 }
 
-pub(crate) fn budgets(args: JsonArgs) -> i32 {
+pub(crate) fn budgets(args: BudgetsArgs) -> i32 {
+    const LAYOUTS: &[&str] = &[
+        "cover",
+        "statement",
+        "bullets",
+        "code",
+        "compare",
+        "table",
+        "bars",
+        "line",
+        "image",
+        "quote",
+        "agenda",
+        "timeline",
+        "kpi_grid",
+        "diagram",
+        "math",
+        "media",
+        "donut",
+        "stacked",
+        "area",
+        "heatmap",
+        "waterfall",
+        "mermaid",
+        "section",
+        "stat",
+        "flow",
+        "split",
+        "bento",
+        "cards",
+        "matrix_2x2",
+        "end",
+    ];
+    let layouts: Vec<&str> = if let Some(name) = args.layout.as_deref() {
+        if !LAYOUTS.contains(&name) {
+            return fail(
+                args.json,
+                &format!("unknown layout `{name}`; run `deck schema --list` for available names"),
+            );
+        }
+        vec![name]
+    } else {
+        LAYOUTS.to_vec()
+    };
     let value = json!({
         "artboard": { "width": W, "height": H },
         "content": {
@@ -200,12 +261,10 @@ pub(crate) fn budgets(args: JsonArgs) -> i32 {
             "margin_top": theme::MARGIN_TOP,
             "footer_y": theme::FOOTER_Y,
         },
-        "max_slides": MAX_SLIDES,
+        "max_slides": null,
         "schema_version": SCHEMA_VERSION,
         "rune_rev": RUNE_REV,
-        "layouts": [
-            "cover", "statement", "bullets", "code", "compare", "table", "bars", "line", "image", "quote", "agenda", "timeline", "kpi_grid", "diagram", "math", "media", "donut", "stacked", "area", "heatmap", "waterfall", "mermaid", "section", "stat", "flow", "split", "bento", "cards", "matrix_2x2", "end"
-        ],
+        "layouts": layouts,
 
         "languages": ["rust", "shell", "python", "typescript", "json", "sql", "text", "c", "cpp", "go", "java", "ruby", "yaml", "markdown", "html", "css"],
         "themes": ["dark", "paper", "light", "high-contrast"],
@@ -303,7 +362,7 @@ pub(crate) fn migrate(args: PathArgs) -> i32 {
             return 2;
         }
     };
-    match crate::model::migrate::migrate_source(&text) {
+    match crate::deck::Deck::canonical(&text) {
         Ok(canonical) => match std::fs::write(path.as_str(), canonical) {
             Ok(()) => {
                 println!("migrated {path} to schema {}", SCHEMA_VERSION);

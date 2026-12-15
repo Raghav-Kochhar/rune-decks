@@ -494,7 +494,7 @@
         "Any deck."
       ],
       "lead": "Agents write JSON. Rune renders it anywhere.",
-      "url": "docs/demo.mp4"
+      "url": "https://github.com/Raghav-Kochhar/rune-decks/releases/tag/v1.0.0"
     }
   ]
 }

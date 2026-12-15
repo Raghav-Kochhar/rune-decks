@@ -86,7 +86,9 @@ deck diff base.json head.json --max-changed-slides 1 --out-diffs diffs --json
 2. Put speaker copy in `notes`; the layout budget only measures what the audience reads.
 3. Run `deck check --strict --rhythm --json` before calling a deck done; rhythm flags three or
    more consecutive body slides of the same layout and requires the last slide to be `end`.
-4. Use `deck schema` for the generated JSON Schema; `deck budgets --json` reports artboard and
-   content margins, supported layouts/languages/themes and `max_slides`, while per-layout limits
-   (title/body widths, pane spans, line counts) surface as `deck check` violations with pointers.
+4. Use `deck schema --list` or `deck schema --layout NAME` / `--pane NAME` for scoped schema
+   lookups, and `deck budgets --layout NAME --json` for one layout; `deck budgets --json` reports
+   artboard, content margins, supported layouts/languages/themes and optional `max_slides`, while
+   per-layout limits (title/body widths, pane spans, line counts) surface as `deck check`
+   violations with pointers.
 5. Use `model` in `deck text --json` to review copy and notes without vision tokens.

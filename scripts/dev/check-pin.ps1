@@ -2,11 +2,11 @@
 $ErrorActionPreference = "Stop"
 
 $pin = "9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776"
-$root = Split-Path -Parent $PSScriptRoot
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $src = Join-Path $root "..\rune-src"
 
 if (-not (Test-Path (Join-Path $src ".git"))) {
-    throw "no Rune checkout at $src; see README.md (Run it)"
+    throw "no Rune checkout at $src; see README.md"
 }
 
 $head = (& git -C $src rev-parse HEAD).Trim()

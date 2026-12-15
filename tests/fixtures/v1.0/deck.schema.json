@@ -3400,7 +3400,7 @@
   "additionalProperties": false,
   "properties": {
     "max_slides": {
-      "description": "An author-chosen limit below the renderer's hard cap, so a team can enforce a length.",
+      "description": "An optional author-chosen maximum slide count, so a team can enforce a length.",
       "format": "uint",
       "minimum": 0,
       "type": [

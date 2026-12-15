@@ -26,7 +26,7 @@ const HEAT_COLS: usize = 8;
 const HEAT_ROW_LABEL_W: f32 = 168.0;
 const HEAT_COL_LABEL_H: f32 = 28.0;
 
-// --- Shared helpers (local copies of the private view.rs helpers, plus axis plumbing) ---------
+// --- Shared helpers (local copies of the private render helpers, plus axis plumbing) ---------------
 
 fn shadowed(node: El) -> El {
     node.shadow(2.0, 12.0, rune::hex("#000000").expect("black").alpha(0.05))

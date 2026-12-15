@@ -93,10 +93,10 @@ enum Commands {
     Patch(PatchArgs),
     /// Rewrite a deck at the current schema version
     Migrate(PathArgs),
-    /// The deck JSON Schema
-    Schema,
+    /// The deck JSON Schema (full, `--list`, `--layout NAME`, `--pane NAME`)
+    Schema(SchemaArgs),
     /// The layout contract, machine-readable
-    Budgets(JsonArgs),
+    Budgets(BudgetsArgs),
     /// Write a starter deck
     Init(InitArgs),
     /// Markdown to typed deck.json
@@ -258,9 +258,25 @@ pub(crate) struct PathArgs {
 }
 
 #[derive(Args)]
-pub(crate) struct JsonArgs {
+pub(crate) struct SchemaArgs {
+    /// Schema for one layout only
+    #[arg(long, conflicts_with_all = ["pane", "list"])]
+    pub(crate) layout: Option<String>,
+    /// Schema for one pane only
+    #[arg(long, conflicts_with_all = ["layout", "list"])]
+    pub(crate) pane: Option<String>,
+    /// Compact index of layout and pane names with required/optional fields
+    #[arg(long, conflicts_with_all = ["layout", "pane"])]
+    pub(crate) list: bool,
+}
+
+#[derive(Args)]
+pub(crate) struct BudgetsArgs {
     #[arg(long)]
     pub(crate) json: bool,
+    /// Limit the layouts list to one layout name
+    #[arg(long)]
+    pub(crate) layout: Option<String>,
 }
 
 #[derive(Args)]
@@ -345,7 +361,7 @@ pub fn run() -> i32 {
         Commands::Fmt(a) => check::format_deck(a),
         Commands::Patch(a) => check::patch(a),
         Commands::Migrate(a) => check::migrate(a),
-        Commands::Schema => check::schema(),
+        Commands::Schema(a) => check::schema(a),
         Commands::Budgets(a) => check::budgets(a),
         Commands::Init(a) => import::init(a),
         Commands::Import(a) => import::import_cmd(a),

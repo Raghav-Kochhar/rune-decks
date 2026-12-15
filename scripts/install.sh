@@ -19,7 +19,7 @@ base_override="${RUNE_DECK_BASE_URL:-}"
 
 case "$(uname -s)" in
   Linux*)  os="unknown-linux-gnu" ;;
-  Darwin*) os="apple-darwin" ;;
+  Darwin*) echo "macOS release archives are not published yet; use Linux/Windows or build from source" >&2; exit 2 ;;
   MINGW*|MSYS*|CYGWIN*) os="pc-windows-msvc" ;;
   *) echo "unsupported OS: $(uname -s)" >&2; exit 2 ;;
 esac

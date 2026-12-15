@@ -19,7 +19,7 @@ if ([Environment]::Is64BitOperatingSystem -and $env:PROCESSOR_ARCHITECTURE -eq "
 if ($IsLinux) {
   $os = "unknown-linux-gnu"
 } elseif ($IsMacOS) {
-  $os = "apple-darwin"
+  throw "macOS release archives are not published yet; use Linux/Windows or build from source"
 } else {
   $os = "pc-windows-msvc"
 }

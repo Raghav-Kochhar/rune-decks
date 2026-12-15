@@ -2,10 +2,10 @@
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
 
-$root = Split-Path -Parent $PSScriptRoot
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $dir = Join-Path $root "out\slides"
 $files = Get-ChildItem -Path $dir -Filter *.png | Sort-Object Name
-if ($files.Count -eq 0) { throw "no slides in $dir; run scripts/snap-all.ps1 first" }
+if ($files.Count -eq 0) { throw "no slides in $dir; run scripts/dev/snap-all.ps1 first" }
 
 $thumbW = 480
 $thumbH = 270

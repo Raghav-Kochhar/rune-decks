@@ -2,5 +2,5 @@
 # (the `deck.pdf` line in BLAKE3SUMS). Update only on intentional vector-PDF changes.
 1159d3492022c9c27732873fa622bbe5a5a8a500166a6618b47afdcca550160d  customize-deck
 b721328602b4253f3803f2a9a68737ad67acc5318c421769fb010c928751aef6  brand-deck
-741ee94e7b2fdccd989f0705ffe538d5f447e16d3ae81a1d222b5aa03c4dc837  inline-math-deck
-13638bfd4d0bcd1e19b9d2381bb0662d419f68bd24883ff4a2dd6720b2d23d3a  rtl-deck
+96bb56822795fa9eabc6b3f0f75ed8bd4d875a9c5db0002c240c60c5b0b55dee  inline-math-deck
+23feed1c7e6e30e3184db2e2e7e3daba8f74a5d85e8cdc5909395daed99055d6  rtl-deck

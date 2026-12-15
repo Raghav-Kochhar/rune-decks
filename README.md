@@ -7,7 +7,7 @@
 
 Rune Deck is a native presentation engine written in Rust on [Rune](https://github.com/anomalyco/rune). Instead of letting an agent guess pixel coordinates or fight brittle HTML exports, you give it a clean, typed JSON format. Rune Deck checks every slide for overflow, contrast, and fit—then renders crisp 1080p PNGs, selectable vector PDFs, single-file HTML, or a live native window from one binary.
 
-[3-minute flagship demo](docs/everything-demo.mp4) · [All 30 layouts](docs/catalogue.md) · [Sample vector PDF](docs/agent-deck.pdf) · [Agent skill (`SKILL.md`)](SKILL.md)
+[3-minute flagship demo](https://github.com/Raghav-Kochhar/rune-decks/releases/download/v1.0.0/everything-demo.mp4) · [All 30 layouts](docs/catalogue.md) · [Sample vector PDF](docs/agent-deck.pdf) · [Agent skill (`SKILL.md`)](SKILL.md)
 
 ---
 
@@ -15,7 +15,7 @@ Rune Deck is a native presentation engine written in Rust on [Rune](https://gith
 
 https://github.com/user-attachments/assets/9be64a59-0763-4638-be12-d2f5a35dbf65
 
-*111-second tour (`docs/demo.mp4`). Want everything? Watch the [3-minute flagship showcase](docs/everything-demo.mp4) covering all 30 layouts and 4 themes.*
+*111-second tour. Want everything? Watch the [3-minute flagship showcase](https://github.com/Raghav-Kochhar/rune-decks/releases/download/v1.0.0/everything-demo.mp4) covering all 30 layouts and 4 themes.*
 
 ---
 
@@ -47,7 +47,7 @@ AI agents are great at structuring ideas and terrible at eyeballing slide layout
 - **Themes, brand kits & RTL:** 4 WCAG AA themes (`dark`, `paper`, `light`, `high-contrast`), per-slide style overrides, custom font/logo brand kits, reusable variables/includes, and automatic Arabic/Hebrew RTL support.
 - **Flexible exports:** 1080p PNGs, byte-identical vector PDFs, self-contained interactive HTML, audio/WebVTT narration pipelines, and portable ZIP bundles.
 
-[![All slides contact sheet](docs/contact-sheet.png)](docs/everything-demo.mp4)
+[![All slides contact sheet](docs/contact-sheet.png)](https://github.com/Raghav-Kochhar/rune-decks/releases/download/v1.0.0/everything-demo.mp4)
 
 ---
 
@@ -58,7 +58,7 @@ AI agents are great at structuring ideas and terrible at eyeballing slide layout
 Download a prebuilt archive from [Releases](https://github.com/Raghav-Kochhar/rune-decks/releases), or run the checksum-verified installer from this repo:
 
 ```sh
-# macOS / Linux
+# Linux (x86_64)
 sh scripts/install.sh
 
 # Windows (PowerShell)
@@ -91,14 +91,11 @@ deck app                                         # launch native viewer
 <details>
 <summary>Build from source</summary>
 
-Rune Deck pins a sibling Rune checkout at `9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776`:
+Rune is pinned as a git dependency at `9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776`; no sibling checkout is required.
 
 ```sh
 git clone https://github.com/Raghav-Kochhar/rune-decks
 cd rune-decks
-git clone --filter=blob:none https://github.com/anomalyco/rune ../rune-src
-git -C ../rune-src checkout 9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776
-powershell -File scripts/check-pin.ps1
 cargo run --bin deck -- app
 ```
 
@@ -111,6 +108,8 @@ cargo run --bin deck -- app
 ```sh
 # Validate & inspect
 deck check deck.json --strict --rhythm --json
+deck schema --list                               # compact layout/pane field index
+deck schema --layout code                        # scoped JSON Schema for one layout
 deck inspect deck.json --json                    # element tree and bounding boxes
 deck list deck.json --json                       # slide IDs, titles, reveal states
 
@@ -133,15 +132,15 @@ deck mcp                                         # stdio MCP server
 
 ## Verified by Design
 
-- **240 automated tests (`cargo test`)** covering layout containment, overflow budgets, contrast, CLI contracts, and fuzzing.
+- **244 automated tests (`cargo test`)** covering layout containment, overflow budgets, contrast, CLI contracts, and fuzzing.
 - **Identical PDFs across OSes:** `scripts/linux-headless.sh` verifies byte-identical vector PDF hashes between Windows and fontless headless Linux.
-- **Fresh-agent smoke tested:** `scripts/agent-smoke.sh` verifies a 6-slide deck authored from scratch by an agent given only [SKILL.md](SKILL.md) and the release binary (`benchmarks/agent-smoke-deck.json`), alongside checksum-verified install tests (`scripts/cold-start-verify.sh`) and GPU/software raster comparisons (`scripts/cross-gpu.ps1`).
+- **Fresh-agent smoke tested:** `scripts/agent-smoke.sh` verifies a 6-slide deck authored from scratch by an agent given only [SKILL.md](SKILL.md) and the release binary (`benchmarks/agent-smoke-deck.json`), alongside checksum-verified install tests (`scripts/cold-start-verify.sh`) and GPU/software raster comparisons (`scripts/dev/cross-gpu.ps1`).
 
 ---
 
 ## Explore More
 
-- **Demos:** [3-minute flagship](docs/everything-demo.mp4) · [111s tour](docs/demo.mp4) · [74s interactive walkthrough](docs/showcase-demo.mp4) · [Cover preview](docs/01-cover.png)
+- **Demos:** [3-minute flagship](https://github.com/Raghav-Kochhar/rune-decks/releases/download/v1.0.0/everything-demo.mp4) · [111s tour](https://github.com/Raghav-Kochhar/rune-decks/releases/download/v1.0.0/demo.mp4) · [74s interactive walkthrough](https://github.com/Raghav-Kochhar/rune-decks/releases/download/v1.0.0/showcase-demo.mp4) · [Cover preview](docs/01-cover.png)
 - **For Agents:** [SKILL.md](SKILL.md) · [JSON Schema](deck.schema.json) · [Golden RFC Benchmark](benchmarks/README.md)
 - **Examples:** [All 30 layouts catalogue](docs/catalogue.md) · [Example decks](examples/)
 

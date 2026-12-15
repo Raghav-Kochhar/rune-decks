@@ -42,35 +42,35 @@ DECK_FILE=examples/everything-deck.json DECK_SLIDE=7 "$APP" app --video "$OUT/15
 DECK_FILE=examples/everything-deck.json DECK_SLIDE=8 "$APP" app --video "$OUT/16-outro.mp4" $CAP --duration 3.8
 
 # 01) Data-bound charts, native Mermaid diagrams, math, code diffs and overview.
-DECK_FILE=examples/demo-deck.json DECK_SLIDE=3 "$APP" app --script scripts/everything-demo.json \
+DECK_FILE=examples/demo-deck.json DECK_SLIDE=3 "$APP" app --script scripts/playback/everything-demo.json \
   --video "$OUT/03-demo.mp4" $CAP $KEYS --duration 45.1
 
 # 02) Narrative layouts, scatter/line charts, image slot, timelines, KPI grid, goto + blackout.
-DECK_FILE=examples/capabilities-deck.json DECK_SLIDE=2 "$APP" app --script scripts/everything-capabilities.json \
+DECK_FILE=examples/capabilities-deck.json DECK_SLIDE=2 "$APP" app --script scripts/playback/everything-capabilities.json \
   --video "$OUT/05-capabilities.mp4" $CAP $KEYS --duration 50.45
 
 # 03) Variables, includes, bento grids, callout, cards, matrix and style cascade overrides.
-DECK_FILE=examples/customize-deck.json "$APP" app --script scripts/demo-customize.json \
+DECK_FILE=examples/customize-deck.json "$APP" app --script scripts/playback/demo-customize.json \
   --video "$OUT/07-customize.mp4" $CAP $KEYS --duration 22.5
 
 # Split panes (Mermaid + code, bullets + bars) in the light theme.
-DECK_FILE=examples/split-deck.json "$APP" app --script scripts/everything-split.json \
+DECK_FILE=examples/split-deck.json "$APP" app --script scripts/playback/everything-split.json \
   --video "$OUT/08-split.mp4" $CAP $KEYS --duration 10.1
 
 # 04) Native media: poster/video, waveform and WebVTT captions.
-DECK_FILE=examples/media-deck.json "$APP" app --script scripts/everything-media.json \
+DECK_FILE=examples/media-deck.json "$APP" app --script scripts/playback/everything-media.json \
   --video "$OUT/10-media.mp4" $CAP $KEYS --duration 14.2
 
 # 05) Brand kit with Geist fonts, logo, palette and contrast gate.
-DECK_FILE=examples/brand-deck.json "$APP" app --script scripts/everything-brand.json \
+DECK_FILE=examples/brand-deck.json "$APP" app --script scripts/playback/everything-brand.json \
   --video "$OUT/12-brand.mp4" $CAP $KEYS --duration 10.0
 
 # Arabic + Hebrew RTL, auto/forced direction and mixed bidi isolation.
-DECK_FILE=examples/rtl-deck.json "$APP" app --script scripts/everything-rtl.json \
+DECK_FILE=examples/rtl-deck.json "$APP" app --script scripts/playback/everything-rtl.json \
   --video "$OUT/13-rtl.mp4" $CAP $KEYS --duration 13.0
 
 # Inline math in flow + full display math.
-DECK_FILE=examples/inline-math-deck.json "$APP" app --script scripts/everything-inline-math.json \
+DECK_FILE=examples/inline-math-deck.json "$APP" app --script scripts/playback/everything-inline-math.json \
   --video "$OUT/14-inline-math.mp4" $CAP $KEYS --duration 6.6
 
 # Final master: gentle fade in/out on every chapter clip, concat, high-quality H.264.

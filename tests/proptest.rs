@@ -3,6 +3,7 @@
 use proptest::prelude::*;
 use rune_deck::contract;
 use rune_deck::deck::Deck;
+use rune_deck::rich::Rich;
 
 fn short_word() -> impl Strategy<Value = String> {
     "[A-Za-z0-9][A-Za-z0-9 -]{0,10}".prop_map(|s| s.trim().to_string())
@@ -68,5 +69,53 @@ proptest! {
     #[test]
     fn arbitrary_json_never_panics_the_parser(text in "\\PC{0,200}") {
         let _ = Deck::parse(&text);
+    }
+
+    #[test]
+    fn arbitrary_markup_and_markdown_never_panic(text in "\\PC{0,300}") {
+        let _ = Rich::parse(&text);
+        let _ = rune_deck::rich::plain(&text);
+        let _ = rune_deck::rich::copy(&text);
+        let _ = rune_deck::import::compile_markdown(&text, None, None);
+        let _ = rune_deck::math_inline::inline_text(&text);
+    }
+
+    #[test]
+    fn generated_bento_grids_never_panic_the_loader(
+        cells in prop::collection::vec(
+            (
+                1usize..=12,
+                1usize..=6,
+                1usize..=12,
+                1usize..=6,
+                prop_oneof![Just("title"), Just("bullets"), Just("stat")],
+            ),
+            1..8,
+        ),
+    ) {
+        let cells: Vec<serde_json::Value> = cells
+            .into_iter()
+            .map(|(col, row, col_span, row_span, kind)| {
+                let pane = match kind {
+                    "title" => serde_json::json!({"type": "title", "title": "Cell", "body": "Body"}),
+                    "bullets" => serde_json::json!({"type": "bullets", "items": [{"term": "a", "desc": "b"}]}),
+                    _ => serde_json::json!({"type": "stat", "value": "1", "label": "L"}),
+                };
+                serde_json::json!({"col": col, "row": row, "col_span": col_span, "row_span": row_span, "pane": pane})
+            })
+            .collect();
+        let text = serde_json::json!({
+            "version": 1,
+            "title": "Bento",
+            "slides": [{"type": "bento", "title": "Grid", "cells": cells}],
+        })
+        .to_string();
+        if let Ok(deck) = Deck::parse(&text) {
+            let deck: &'static Deck = Box::leak(Box::new(deck));
+            for violation in contract::violations(deck) {
+                prop_assert!(violation.pointer.starts_with("/slides/0"));
+                prop_assert!(!violation.message.is_empty());
+            }
+        }
     }
 }

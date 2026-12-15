@@ -1166,7 +1166,7 @@ pub fn write_pdf(
         state.step = deck.slides[slide_index].max_step();
         let mut rt = rune::Runtime::new(
             state,
-            crate::view::view,
+            crate::render::view,
             (crate::W, crate::H),
             rune::Env::new(true, 1.0),
         );

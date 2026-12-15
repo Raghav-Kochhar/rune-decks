@@ -10,14 +10,14 @@ a different way because the platform does not expose the proposed mechanism.
 | ID | Item | Status | Evidence |
 | --- | --- | --- | --- |
 | CM-01 | Images: figure, side slot, contain/cover, caption, alt | Done | `image` layout, `side`, `fit`, required `alt`, note; `docs/side-image.png`; asset/path tests |
-| CM-02 | Native vector charts: bar, line, scatter, sparkline | Done | `bars`, `line`, `scatter`, `stat.trend`; `docs/bars.png`, `docs/line.png`, `docs/scatter.png`, `docs/sparkline.png` |
+| CM-02 | Native vector charts: bar, line, scatter, sparkline | Done | `bars`, `line`, `scatter`, `stat.trend`; `docs/bars.png`, `examples/assets/line.png`, `docs/scatter.png`, `docs/sparkline.png` |
 | CM-03 | Theme tokens + presets: dark, light, paper, high contrast | Done | Four presets in `src/theme.rs`; WCAG test over all four; `docs/light.png`, `docs/high-contrast.png` |
 | CM-04 | Non-rendered speaker notes + pacing budgets | Done | `notes` in manifest/timeline; `words`/`seconds` per slide and deck total; `deck list` pacing |
 | CM-05 | Code emphasis, filenames, diff mode | Done | `filename`, `highlight`, `diff`; `docs/code-filename.png`; validation tests |
 | CM-06 | Section dividers + heterogeneous split layouts | Done | `section` layout and `image.side` split; both in `examples/paper-deck.json` |
 | CM-07 | Constrained inline rich text: bold, code, link, math | Done | `rich.rs` + `math_inline.rs`: shared `RichRun` IR for bold, code, italic, links, badges, icons and `$math$`; width checks strip markup; vector PDF mirrors spans and embeds STIX Two Math |
 | CM-08 | Citations, footnotes, persistent deck chrome | Done | Deck `sources` plus slide `footnotes`; `[^n]` becomes a superscript, numbered entries render in the footer; marker/reference validation |
-| CM-09 | Configurable slide cap + soft pacing warnings | Done | `max_slides` 1..18; density/pacing warnings; strict mode fails them |
+| CM-09 | Configurable slide cap + soft pacing warnings | Done | optional `max_slides` author cap (any positive value); density/pacing warnings; strict mode fails them |
 
 ## Machine interface (MI)
 
@@ -26,7 +26,7 @@ a different way because the platform does not expose the proposed mechanism.
 | MI-01 | Structured diagnostics: pointers, paths, fix hints | Done | Violations carry `slide`, `pointer`, `hint`, `message`; shown in the diagnostic demo |
 | MI-02 | Atomic slide patching | Done | `deck patch --slide N --set FILE`; validates contract and assets; temp-file rename; tests |
 | MI-03 | Selective build `--slide`, `--reveal` | Done | `deck build --slide/--reveal`; cache bypass for partial builds |
-| MI-04 | Schema and budget introspection | Done | `deck schema`, `deck budgets`; layouts include `image`, `line` |
+| MI-04 | Schema and budget introspection | Done | `deck schema [--list|--layout NAME|--pane NAME]`, `deck budgets [--layout NAME]`; compact scoped lookups for agents |
 | MI-05 | Element tree and boxes | Done | `deck inspect`; contract tests read `presented` rects |
 | MI-06 | Stdin/stdout streaming and check-only dry run | Done | `-` for check/list/text/inspect; `deck build --dry-run` |
 | MI-07 | Parallel batch build and workspace verification | Done | `deck build --batch DIR --jobs N`; two-deck CLI test |
@@ -36,14 +36,14 @@ a different way because the platform does not expose the proposed mechanism.
 
 | ID | Item | Status | Evidence |
 | --- | --- | --- | --- |
-| VD-01 | Font determinism and fallback ban | Done | Inter Regular/Medium/SemiBold and IBM Plex Mono embedded via `AppSpec.fonts`; same fonts on every machine |
+| VD-01 | Font determinism and fallback ban | Done | Inter Regular/Medium/SemiBold and IBM Plex Mono embedded via local `assets/`; DejaVu Sans subset to Arabic/Hebrew ranges; same fonts on every machine |
 | VD-02 | Exhaustive reveal-state layout verification | Done | Contract renders every state of every slide |
 | VD-03 | Deterministic PNG + pixel-hash goldens | Done | BLAKE3 per PNG, `--goldens`, upgrade harness baseline |
-| VD-04 | Cross-backend verification | Adapted | Rune exposes only wgpu/D3D12 here; `scripts/cross-gpu.ps1` compares Intel UHD against the WARP software rasterizer with `deck compare` |
+| VD-04 | Cross-backend verification | Adapted | Rune exposes only wgpu/D3D12 here; `scripts/dev/cross-gpu.ps1` compares Intel UHD against the WARP software rasterizer with `deck compare` |
 | VD-05 | Pairwise text overlap detector | Done | Contract flags text boxes sharing more than 4 pt^2 and 20% of the smaller box; zero findings on all decks |
 | VD-06 | Contrast and legibility contract | Done | WCAG AA test for every foreground on every background in all four themes |
 | VD-07 | External asset sandbox and pre-flight | Done | Relative PNGs, canonicalized inside the deck dir, 16 MiB/8192 px caps, header check |
-| VD-08 | Pinned-Rune upgrade harness | Done | `scripts/upgrade-rune.ps1 -Check`; self-check passed |
+| VD-08 | Pinned-Rune upgrade harness | Done | `scripts/dev/upgrade-rune.ps1 -Check`; self-check passed |
 
 ## Presentation runtime (PR)
 
@@ -119,13 +119,13 @@ Review rounds in the same Gemini conversation drove:
   failure; `waveform: true` draws a deterministic waveform decoded with `runedeck::AudioClip` and
   `captions` embeds a sandboxed WebVTT file parsed with the `vtt` crate.
   `examples/media-deck.json` includes `examples/assets/demo.mp4` (5s 1280x720 loop), `tone.wav`
-  and `tone.vtt`; capture `docs/media-demo.mp4` is driven by `scripts/media-demo.json`.
+  and `tone.vtt`; capture `media-demo.mp4` (release asset) is driven by `scripts/playback/media-demo.json`.
 - Expanded charts: `donut`, `stacked`, `area`, `heatmap` and `waterfall` layouts in
   `src/charts.rs`, validated budgets in `deck.rs`, example `examples/charts-deck.json` and
   rendered docs frames.
 - Expanded languages: nine more tokenizers (C, C++, Go, Java, Ruby, YAML, Markdown, HTML, CSS)
   for sixteen total; unified-diff parsing and dual line-number rendering in `src/diff.rs` +
-  `view.rs`; example `examples/diff-deck.json`.
+  `src/render/text_slides.rs` and `src/diff.rs`; example `examples/diff-deck.json`.
 - Brand kits: `src/theme_file.rs` validates `schema_version: "1.0"`, preset `extends`, palette
   token overrides, WCAG AA contrast on every text/background pair, sandboxed logo and optional
   `footer_label`; decks reference the kit by relative path in `"theme"`. Example
@@ -192,8 +192,8 @@ Review rounds in the same Gemini conversation drove:
   deterministic `timeline.json`, `narration.vtt`, concat lists and `mux.sh`;
   `--html --single-file` embeds base64 PNGs (and narration audio) in one interactive HTML file
   with arrow navigation, an overview grid and notes.
-- Refactoring: `deck.rs` split into `src/model/{schema,data_bind,validate,patch,migrate}.rs`;
-  `view.rs` split into `src/render/{chrome,text_slides,data,media,split,geometry}.rs`; CLI moved to
+- Refactoring: `deck.rs` split into `src/model/{schema,data_bind,validate,patch,style}.rs`;
+  rendering lives under `src/render/{chrome,text_slides,data,media,panes,geometry}.rs`; CLI moved to
   `src/cli/{mod,check,build,import,mcp,watch}.rs` and parsed with `clap`; schema generated with
   `schemars`; `csv`, `rhai`, `json-patch`, `strsim`, `base64`, `shlex`, `winsplit`, `walkdir`,
   `hex`, `unidiff`, `gray_matter`/`pulldown-cmark`, `slug`, `html-escape`, `path-clean`, `zip`,
@@ -254,30 +254,30 @@ Review rounds in the same Gemini conversation drove:
   and `libm` trig/power for chart/background geometry; a fontless Linux Docker run (Xvfb +
   Lavapipe) matches Windows vector PDF BLAKE3 hashes for customize, inline-math, brand and RTL
   decks and produces identical `deck inspect` rects.
-- Flagship showcase video: [docs/everything-demo.mp4](docs/everything-demo.mp4), 191.75s at
+- Flagship showcase video: [everything-demo.mp4](https://github.com/Raghav-Kochhar/rune-decks/releases/download/v1.0.0/everything-demo.mp4), 191.75s at
   1920x1080 60fps, recorded by `scripts/record-everything.sh` from `examples/everything-deck.json`
   and the example decks; covers all 30 layouts, four themes, charts, diagrams, math, code, data,
   bento/cards/matrix/split, media, brand fonts, RTL, inline math, overview, go-to and blackout.
-- Demo video: [docs/demo.mp4](docs/demo.mp4), 111.1s at 1920x1080 60fps, concatenates dark,
+- Demo video: [demo.mp4](https://github.com/Raghav-Kochhar/rune-decks/releases/download/v1.0.0/demo.mp4), 111.1s at 1920x1080 60fps, concatenates dark,
   high-contrast, light and paper chapter cards, the 18-slide `examples/demo-deck.json` tour
-  (script `scripts/demo.json`), the 5-slide brand deck (`scripts/demo-brand.json`), a dark
-  exec-deck mini-tour (`scripts/demo-dark.json`), the 18s `examples/media-deck.json` capture, the
-  12s light-theme `examples/split-deck.json` capture (`scripts/demo-light.json`), and the 14s
-  `examples/customize-deck.json` capture (`scripts/demo-customize.json`) showing bento, cards,
+  (script `scripts/playback/demo.json`), the 5-slide brand deck (`scripts/playback/demo-brand.json`), a dark
+  exec-deck mini-tour (`scripts/playback/demo-dark.json`), the 18s `examples/media-deck.json` capture, the
+  12s light-theme `examples/split-deck.json` capture (`scripts/playback/demo-light.json`), and the 14s
+  `examples/customize-deck.json` capture (`scripts/playback/demo-customize.json`) showing bento, cards,
   matrix_2x2, callout, inline badges, variables, includes and per-slide style overrides; reproduce
   with `scripts/record-demo.sh`.
 
 ## Verification snapshot
 
 ```
-cargo test                157 unit + 7 bin + 30 cli + 20 features + 24 layout + 2 proptest = 240 passed
+cargo test                157 unit + 7 bin + 31 cli + 20 features + 25 layout + 4 proptest = 244 passed
 deck check                all example decks and templates: 0 violations; golden-deck strict + rhythm clean
 deck check                14 built-in slides, 0 violations
 cargo fmt --check         clean
 deck bundle               deterministic archives, assets + include fragments + brand fonts included
 deck release              SHA256SUMS verifies
-scripts/cross-gpu.ps1     9/9 slides within delta 4 (Intel UHD vs WARP)
-scripts/upgrade-rune.ps1  pin and goldens self-check passed
+scripts/dev/cross-gpu.ps1     9/9 slides within delta 4 (Intel UHD vs WARP)
+scripts/dev/upgrade-rune.ps1  pin and goldens self-check passed
 scripts/linux-headless.sh Linux headless checks + vector PDF goldens verified in fontless Docker
 Linux (Docker, Xvfb+Lavapipe, no fonts)  release build passed checks, deterministic vector PDFs, goldens match Windows, snapshot ok
 cold-start install       verified SHA256SUMS (outer + inner), tampered archive rejected, architecture-rfc strict check + vector PDF ok

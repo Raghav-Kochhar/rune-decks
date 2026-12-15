@@ -3,64 +3,75 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Rust](https://img.shields.io/badge/Rust-2024-orange.svg)
 
-**An agents-only presentation engine in Rust.** Write declarative JSON (or Markdown), validate every slide against a strict zero-overflow layout contract, and export deterministic 1080p PNGs, selectable vector PDFs, single-file HTML, or native GPU playback—all from one self-contained `deck` binary built on [Rune](https://github.com/anomalyco/rune).
+**Presentations authored by AI agents, verified before a human ever sees them.**
 
-**Showcase:** [3-minute flagship demo](docs/everything-demo.mp4) · [30 layout screenshots](docs/catalogue.md) · [sample PDF](docs/agent-deck.pdf) · [agent skill (`SKILL.md`)](SKILL.md)
+Rune Deck is a native presentation engine written in Rust on [Rune](https://github.com/anomalyco/rune). Instead of letting an agent guess pixel coordinates or fight brittle HTML exports, you give it a clean, typed JSON format. Rune Deck checks every slide for overflow, contrast, and fit—then renders crisp 1080p PNGs, selectable vector PDFs, single-file HTML, or a live native window from one binary.
 
-![Rune Deck cover](docs/01-cover.png)
+[3-minute flagship demo](docs/everything-demo.mp4) · [All 30 layouts](docs/catalogue.md) · [Sample vector PDF](docs/agent-deck.pdf) · [Agent skill (`SKILL.md`)](SKILL.md)
 
-## Demo
+---
+
+## See It in Action
 
 https://github.com/user-attachments/assets/9be64a59-0763-4638-be12-d2f5a35dbf65
 
-_111-second tour (`docs/demo.mp4`). The [3-minute flagship showcase](docs/everything-demo.mp4) covers all 30 layouts and all four themes._
+*111-second tour (`docs/demo.mp4`). Want everything? Watch the [3-minute flagship showcase](docs/everything-demo.mp4) covering all 30 layouts and 4 themes.*
 
-## Why Rune Deck
+---
 
-Most presentation tools have two renderers (screen and export) and no way to prove a slide fits before a human sees it. Rune Deck compiles one typed `deck.json` through one native pipeline with no web view and no freeform pixel coordinates:
+## Why It Exists
 
-1. **Deterministic exports.** Window playback, 1920x1080 PNGs, video captures, and vector PDFs come from the same binary, using embedded fonts (`Inter`, `IBM Plex Mono`, `Lucide`, `STIX Two Math`, `DejaVu Sans`) with system font fallback disabled.
-2. **Enforced layout contract.** `deck check` audits content budgets, element containment, WCAG AA (4.5:1) contrast, glyph coverage, and Rune's own overflow walk (`Runtime::overflow_warnings`), returning structured JSON pointers and fix hints.
-3. **Built for agent loops.** Atomic slide patching (`deck patch`), incremental BLAKE3-cached builds, visual diff gating (`deck diff`), a stdio MCP server (`deck mcp`), and stable exit codes (`0` clean, `1` content violation, `2` malformed input).
+AI agents are great at structuring ideas and terrible at eyeballing slide layouts. Rune Deck closes that gap by treating a presentation like compiled code:
 
-[![All slides contact sheet — click to watch the flagship demo](docs/contact-sheet.png)](docs/everything-demo.mp4)
+- **One renderer, zero drift.** What you see in the native viewer is the exact same layout exported to 1080p PNGs, video, and selectable vector PDFs—no browser engine, no system font surprises.
+- **No broken slides.** `deck check` catches clipped titles, overflowing code blocks, bad contrast, and stale data before a human ever opens the deck, returning exact JSON paths and fix hints.
+- **Built for agent workflows.** Agents can scaffold from templates, patch a single slide atomically, diff visual changes, or talk directly over MCP using predictable exit codes (`0` clean, `1` layout/content issue, `2` invalid input).
 
-_Click the contact sheet to watch the 3-minute flagship demo (`docs/everything-demo.mp4`)._
+---
+
+## Layout Gallery
+
+| | | |
+| :---: | :---: | :---: |
+| ![Code slide with filename and highlight](docs/code-filename.png)<br>**Code & line highlights** | ![Data-bound donut chart](docs/donut.png)<br>**Native vector charts** | ![Native Mermaid diagram](docs/mermaid.png)<br>**Mermaid diagrams** |
+| ![Unified diff](docs/unified-diff.png)<br>**Unified diffs** | ![Rich inline text](docs/rich.png)<br>**Rich inline text & icons** | ![LaTeX math](docs/math.png)<br>**LaTeX math** |
+| ![Interactive overview grid](docs/overview.png)<br>**Overview grid** | ![Light theme](docs/light.png)<br>**Themes & grids** | ![Brand kit](docs/brand.png)<br>**Custom brand kits** |
+
+---
+
+## What Agents Can Build
+
+- **30 typed layouts:** Covers, agendas, timelines, KPI grids, 2x2 matrices, feature cards, split panes, 12x6 bento dashboards, quotes, and tables—see all 30 in the [visual catalogue](docs/catalogue.md).
+- **Code, diagrams & math:** Syntax highlighting for 80 languages, unified diffs, step-by-step reveals, native Mermaid and flow diagrams, and display or inline `$math$`.
+- **Live data & charts:** Native bar, line, scatter, donut, stacked, area, heatmap, and waterfall charts—bound directly to local CSV or JSON files with optional data assertions.
+- **Themes, brand kits & RTL:** 4 WCAG AA themes (`dark`, `paper`, `light`, `high-contrast`), per-slide style overrides, custom font/logo brand kits, reusable variables/includes, and automatic Arabic/Hebrew RTL support.
+- **Flexible exports:** 1080p PNGs, byte-identical vector PDFs, self-contained interactive HTML, audio/WebVTT narration pipelines, and portable ZIP bundles.
+
+[![All slides contact sheet](docs/contact-sheet.png)](docs/everything-demo.mp4)
+
+---
 
 ## Quickstart
 
-### Option 1: Prebuilt release binary
+### 1. Install the `deck` binary
 
-Download a single-file archive from [Releases](https://github.com/Raghav-Kochhar/rune-decks/releases), or clone this repository and run the checksum-verified installer:
+Download a prebuilt archive from [Releases](https://github.com/Raghav-Kochhar/rune-decks/releases), or run the checksum-verified installer from this repo:
 
 ```sh
-# Unix / macOS / Linux
+# macOS / Linux
 sh scripts/install.sh
 
 # Windows (PowerShell)
 powershell -ExecutionPolicy Bypass -File scripts/install.ps1
 ```
 
-Then scaffold, verify, and build a deck:
+### 2. Scaffold, check, and build
 
 ```sh
 deck init deck.json --template architecture-rfc
 deck check deck.json --strict --rhythm --json
 deck build deck.json --out dist --pdf --pdf-mode vector --html --single-file
-deck app                                         # open in the native viewer
-```
-
-### Option 2: Build from source
-
-Rune Deck pins a sibling Rune checkout at `9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776`:
-
-```sh
-git clone https://github.com/Raghav-Kochhar/rune-decks
-cd rune-decks
-git clone --filter=blob:none https://github.com/anomalyco/rune ../rune-src
-git -C ../rune-src checkout 9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776
-powershell -File scripts/check-pin.ps1           # verifies exact pin
-cargo run --bin deck -- app
+deck app                                         # launch native viewer
 ```
 
 ### Minimal `deck.json`
@@ -77,86 +88,65 @@ cargo run --bin deck -- app
 }
 ```
 
-## Highlights
+<details>
+<summary>Build from source</summary>
 
-- **30 typed layouts:** `cover`, `section`, `statement`, `bullets`, `code` (80 languages via `rune-highlights`, unified diffs, line highlights, step reveals), `compare`, `table`, `stat` (with sparklines), `quote`, `agenda`, `timeline`, `kpi_grid`, `cards`, `matrix_2x2`, `flow`, `diagram`, `mermaid` (native `rune-mermaid`), `math` (`latex-rust`), `image` (sandboxed, `contain`/`cover`, side split), `media` (video/audio, 96-bin waveform, WebVTT captions), `bars`, `line`/`scatter`, `donut`, `stacked`, `area`, `heatmap`, `waterfall`, `split`, `bento` (12x6 typed grid with `callout` panes), and `end`.
-- **Rich inline text & RTL:** `**bold**`, `_italic_`, `` `code` ``, `[links](https://example.com)`, `$inline math$` (STIX Two Math), `[badge:LABEL|tone]`, `[icon:name|tone]` (Lucide), and `[^1]` footer footnotes—with `dir: auto | ltr | rtl`, UAX #9 bidi isolation, and bundled DejaVu Sans for Arabic/Hebrew.
-- **Data binding & assertions:** Bind `table`, `bars`, `line`, and `stat` slides to sandboxed CSV/JSON files (`filter`, `sort`, `limit`, `format`, `fresh_within_secs`) and gate builds with `rhai` assertions (`data/assertion_failed`, `data/stale`).
-- **Themes, brand kits & composition:** 4 WCAG AA presets (`dark`, `paper`, `light`, `high-contrast`), per-deck/per-slide `style` cascade (`theme`, `accent`, `chrome`, `background`, `transition`, `reveal_style`, `dir`), external `brand-kit.json` (custom `.ttf`/`.otf` font packs, logo, footer label), `vars` (`{{name}}`), sandboxed `include` fragments, and audience `tags` / `variants`.
-- **Portable outputs:** Incremental 1920x1080 PNGs + `manifest.json` (BLAKE3 hashes), byte-identical cross-platform selectable vector PDFs (`krilla` + `parley`), single-file interactive HTML (overview, notes, audio), `--narrate` TTS/VTT/FFmpeg pipeline, and reproducible store-only ZIP bundles (`deck bundle`).
+Rune Deck pins a sibling Rune checkout at `9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776`:
 
-## Layout gallery
+```sh
+git clone https://github.com/Raghav-Kochhar/rune-decks
+cd rune-decks
+git clone --filter=blob:none https://github.com/anomalyco/rune ../rune-src
+git -C ../rune-src checkout 9c93bd27c9ec5c4f309cf9ef704cd7b8ff34d776
+powershell -File scripts/check-pin.ps1
+cargo run --bin deck -- app
+```
 
-| Code, diffs & highlights | Data-bound charts | Native Mermaid |
-| :---: | :---: | :---: |
-| ![Code slide with filename and highlight](docs/code-filename.png) | ![Data-bound donut chart](docs/donut.png) | ![Native Mermaid diagram](docs/mermaid.png) |
-| **Code, diffs & highlights** | **Data-bound charts** | **Native Mermaid** |
-| ![Unified diff](docs/unified-diff.png) | ![Rich inline text](docs/rich.png) | ![LaTeX math](docs/math.png) |
-| **Unified diffs** | **Rich inline text** | **LaTeX math** |
-| ![Interactive overview grid](docs/overview.png) | ![Light theme](docs/light.png) | ![Brand kit](docs/brand.png) |
-| **Overview grid** | **Light theme** | **Brand kit** |
+</details>
 
-## Agent CLI
+---
+
+## The Agent CLI
 
 ```sh
 # Validate & inspect
-deck check deck.json --json [--strict] [--rhythm] [--include-tags core,exec]
-deck list  deck.json --json              # ids, titles, types, reveal states
-deck text  deck.json --json              # plain copy and speaker notes
-deck inspect deck.json --json            # element tree, rects, roles
+deck check deck.json --strict --rhythm --json
+deck inspect deck.json --json                    # element tree and bounding boxes
+deck list deck.json --json                       # slide IDs, titles, reveal states
 
-# Build & export
-deck build deck.json --out dist --json
+# Export & package
 deck build deck.json --out dist --pdf --pdf-mode vector
-deck build deck.json --out dist --html --single-file
 deck build deck.json --out dist --themes paper,dark,examples/brand-kit.json
 deck build deck.json --out dist --narrate --tts-cmd "tts-cli --out {out}"
-deck build --batch decks/ --out dist --jobs 4
+deck bundle deck.json --out dist/bundle.zip
 
-# Author, diff & package
-deck init deck.json --template architecture-rfc   # technical|exec|postmortem|architecture-rfc|qbr|product-launch
-deck import notes.md --out deck.json --check      # Markdown (+ Mermaid/math/tables) -> deck.json
-deck patch deck.json --slide 3 --set slide.json   # or --patch rfc6902.json (atomic, validated)
-deck diff base.json head.json --max-changed-slides 1 --out-diffs diffs --json
-deck fmt deck.json [--check]                      # canonical field order
-deck schema                                        # generated JSON Schema
-deck budgets --json                               # machine-readable layout limits
-deck bundle deck.json --out dist/bundle.zip       # self-contained reproducible archive
-deck mcp                                          # stdio MCP server
+# Edit, import & integrate
+deck import notes.md --out deck.json --check     # Markdown -> typed deck
+deck patch deck.json --slide 3 --set slide.json  # atomic single-slide update
+deck diff base.json head.json --max-changed-slides 1 --json
+deck mcp                                         # stdio MCP server
 ```
 
-| Exit code | Meaning |
-| --- | --- |
-| `0` | Clean |
-| `1` | Content, layout, contrast, data-assertion, or rhythm violation (JSON Pointer + fix hint) |
-| `2` | Malformed JSON, missing file, invalid schema/brand kit, or unknown command |
+**Viewer shortcuts (`deck app`):** `Space`/`Right` advance, `Left` back, `O` overview grid, `G` + number to jump, `B` blackout, `F` fullscreen.
 
-**Native viewer keys (`deck app`):** `Right`/`Space`/`Enter` advance (steps then slides), `Left`/`Backspace` back, `O` overview grid (jumps enter fully revealed), `G` + number to jump, `B` blackout, `F` fullscreen.
+---
 
-## Verification & Determinism
+## Verified by Design
 
-- **240 automated tests (`cargo test`):** 157 unit, 7 binary/navigation, 30 CLI/contract, 20 end-to-end feature/PDF parity, 24 layout/containment/scaling, and 2 `proptest` fuzz suites.
-- **Cross-platform vector PDF goldens:** `scripts/linux-headless.sh` runs in fontless Linux Docker (Xvfb + Lavapipe) and verifies byte-identical vector PDF BLAKE3 hashes against Windows D3D12 (`scripts/vector-pdf-goldens.txt`).
-- **Fresh-agent & cold-start gates:** `scripts/cold-start-verify.sh` tests checksum-verified install and tampered-archive rejection; `scripts/agent-smoke.sh` verifies a 6-slide deck authored by a fresh agent given only [SKILL.md](SKILL.md) and the release binary (`benchmarks/agent-smoke-deck.json`).
-- **Hardware & pin harnesses:** `scripts/cross-gpu.ps1` compares hardware GPU vs. WARP software rasterization (`deck compare --max-delta 4`); `scripts/upgrade-rune.ps1` diffs goldens across Rune pin bumps.
+- **240 automated tests (`cargo test`)** covering layout containment, overflow budgets, contrast, CLI contracts, and fuzzing.
+- **Identical PDFs across OSes:** `scripts/linux-headless.sh` verifies byte-identical vector PDF hashes between Windows and fontless headless Linux.
+- **Fresh-agent smoke tested:** `scripts/agent-smoke.sh` verifies a 6-slide deck authored from scratch by an agent given only [SKILL.md](SKILL.md) and the release binary (`benchmarks/agent-smoke-deck.json`), alongside checksum-verified install tests (`scripts/cold-start-verify.sh`) and GPU/software raster comparisons (`scripts/cross-gpu.ps1`).
 
-## Demos & Documentation
+---
 
-| Resource | What it covers |
-| --- | --- |
-| [docs/everything-demo.mp4](docs/everything-demo.mp4) | 3-minute flagship showcase of all 30 layouts, 4 themes, brand kits, RTL, and media (1080p60) |
-| [docs/demo.mp4](docs/demo.mp4) | 111s chaptered tour: charts, Mermaid, brand kits, media, `split`, `bento`, `cards`, `matrix_2x2` |
-| [docs/showcase-demo.mp4](docs/showcase-demo.mp4) | 74s interactive walkthrough: reveals, footnotes, overview grid, `G 12` jump, blackout |
-| [docs/catalogue.md](docs/catalogue.md) | Visual catalogue of all 30 layouts and the 48-item contract audit |
-| [SKILL.md](SKILL.md) | Token-efficient agent quick reference and authoring loop |
-| [deck.schema.json](deck.schema.json) | `schemars`-generated JSON Schema (`schema_version: "1.0"`) |
-| [benchmarks/README.md](benchmarks/README.md) | Golden RFC prompt and fresh-agent smoke benchmark |
-| [examples/](examples/) | Working decks (`everything-deck.json`, `customize-deck.json`, `brand-deck.json`, `rtl-deck.json`, `sample.md`) |
+## Explore More
 
-## What This Is Not
+- **Demos:** [3-minute flagship](docs/everything-demo.mp4) · [111s tour](docs/demo.mp4) · [74s interactive walkthrough](docs/showcase-demo.mp4) · [Cover preview](docs/01-cover.png)
+- **For Agents:** [SKILL.md](SKILL.md) · [JSON Schema](deck.schema.json) · [Golden RFC Benchmark](benchmarks/README.md)
+- **Examples:** [All 30 layouts catalogue](docs/catalogue.md) · [Example decks](examples/)
 
-No WYSIWYG editor, no freeform drag-and-drop coordinates, no multiplayer collaboration, and no embedded browser. Agents author structured data; humans watch the verified output.
+*What Rune Deck is not: no WYSIWYG editor, no drag-and-drop coordinates, no multiplayer sync, and no embedded browser.*
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Bundled DejaVu Sans (Arabic/Hebrew fallback) is distributed under the Bitstream Vera license ([assets/DejaVu-LICENSE.txt](assets/DejaVu-LICENSE.txt)).
+MIT — see [LICENSE](LICENSE). Bundled DejaVu Sans (Arabic/Hebrew fallback) is licensed under the Bitstream Vera license ([assets/DejaVu-LICENSE.txt](assets/DejaVu-LICENSE.txt)).

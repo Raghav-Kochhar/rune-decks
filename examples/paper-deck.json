@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "title": "Paper Deck",
+  "theme": "paper",
+  "max_slides": 10,
+  "sources": [
+    {
+      "label": "Rune 9c93bd2, measured on Intel UHD",
+      "slides": [
+        7
+      ]
+    },
+    {
+      "label": "deck.json, examples/paper-deck.json",
+      "slides": []
+    }
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "id": "cover",
+      "kicker": "LIGHT MODE",
+      "title": [
+        "A deck for",
+        "a bright room."
+      ],
+      "lead": "One preset, chosen in the file, checked for contrast.",
+      "meta": "paper.json"
+    },
+    {
+      "type": "stat",
+      "id": "numbers",
+      "value": "4.5:1",
+      "label": "the minimum contrast every text colour clears",
+      "note": "Asserted in cargo test for both presets, not eyeballed.",
+      "trend": [
+        31.0,
+        27.0,
+        25.0,
+        22.0,
+        19.0,
+        18.0
+      ]
+    },
+    {
+      "type": "code",
+      "id": "code",
+      "kicker": "CODE",
+      "title": "Syntax adapts to the theme",
+      "lang": "python",
+      "label": "python",
+      "code": [
+        "def build(deck):",
+        "    for slide in deck:",
+        "        print(slide.id)"
+      ],
+      "note": "The same tokens, a different palette.",
+      "diff": false
+    },
+    {
+      "type": "bars",
+      "id": "bars",
+      "kicker": "MEASURED",
+      "title": "Where the time goes",
+      "unit": "ms",
+      "items": [
+        {
+          "label": "render",
+          "value": 12.0
+        },
+        {
+          "label": "layout",
+          "value": 3.0
+        },
+        {
+          "label": "check",
+          "value": 1.0
+        }
+      ],
+      "note": "Bars are data, not an image: no assets, no decoding."
+    },
+    {
+      "type": "table",
+      "id": "table",
+      "kicker": "PRESETS",
+      "title": "Two appearances, one contract",
+      "headers": [
+        "Preset",
+        "Use"
+      ],
+      "rows": [
+        [
+          "dark",
+          "screen share"
+        ],
+        [
+          "paper",
+          "projector"
+        ]
+      ],
+      "note": "Agents pick a name; they cannot invent colours."
+    },
+    {
+      "type": "code",
+      "id": "diff",
+      "kicker": "WHAT CHANGED",
+      "title": "Diff mode colours the line",
+      "lang": "rust",
+      "label": "diff",
+      "code": [
+        " fn main() {",
+        "-    old_path();",
+        "+    new_path();",
+        "     keep();",
+        " }"
+      ],
+      "note": "Prefix a line with + or -; the audit measures it like any other code.",
+      "diff": true,
+      "filename": "src/main.rs",
+      "highlight": [
+        2,
+        3
+      ]
+    },
+    {
+      "type": "line",
+      "id": "latency",
+      "footnotes": [
+        "Rune 9c93bd2 on Intel UHD, 1280x720 at 1.5x."
+      ],
+      "kicker": "PERFORMANCE",
+      "title": "Cold start falls every release",
+      "unit": "ms",
+      "labels": [
+        "0.8",
+        "0.9",
+        "1.0",
+        "1.1"
+      ],
+      "series": [
+        {
+          "label": "p50",
+          "values": [
+            48.0,
+            39.0,
+            31.0,
+            24.0
+          ]
+        },
+        {
+          "label": "p99",
+          "values": [
+            126.0,
+            101.0,
+            84.0,
+            63.0
+          ]
+        }
+      ],
+      "scatter": false,
+      "label_endpoints": true,
+      "note": "Two series, four releases, one deterministic vector path.[^1]"
+    },
+    {
+      "type": "image",
+      "id": "frame",
+      "kicker": "ONE FRAME",
+      "title": "One frame",
+      "asset": "assets/line.png",
+      "alt": "A line chart slide rendered by the deck itself",
+      "fit": "contain",
+      "side": true,
+      "note": "The same binary, one frame at a time."
+    },
+    {
+      "type": "table",
+      "id": "data-table",
+      "kicker": "DATA-BOUND",
+      "title": "Top quantizations by throughput",
+      "data": {
+        "src": "data/bench.csv",
+        "sort": {
+          "by": "tok_s",
+          "order": "desc"
+        },
+        "limit": 3,
+        "filter": {
+          "field": "vram_gb",
+          "op": "lte",
+          "value": 6.0
+        },
+        "columns": [
+          {
+            "field": "quant",
+            "label": "Quant"
+          },
+          {
+            "field": "vram_gb",
+            "label": "VRAM",
+            "format": "{:.1} GB"
+          },
+          {
+            "field": "tok_s",
+            "label": "Speed",
+            "format": "{:.0f} tok/s"
+          }
+        ]
+      },
+      "note": "Rows resolve from examples/data/bench.csv when the deck is loaded."
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "Pick a preset.",
+        "Ship the deck."
+      ],
+      "lead": "Contrast and layout are measured either way.",
+      "url": "paper.json"
+    }
+  ]
+}

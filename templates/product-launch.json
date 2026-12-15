@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "title": "Product Launch",
+  "max_slides": 8,
+  "slides": [
+    {
+      "type": "cover",
+      "id": "cover",
+      "kicker": "PRODUCT LAUNCH",
+      "title": [
+        "Meet the new",
+        "way to ship."
+      ],
+      "lead": "Announcement, proof points and launch plan.",
+      "meta": "Launch / 2026"
+    },
+    {
+      "type": "statement",
+      "id": "promise",
+      "lines": [
+        "From idea to deck",
+        "in one command."
+      ],
+      "note": "The promise is concrete and testable."
+    },
+    {
+      "type": "bullets",
+      "notes": "Three headline capabilities for the launch.",
+      "id": "highlights",
+      "kicker": "HIGHLIGHTS",
+      "title": "What is new",
+      "items": [
+        {
+          "term": "Native charts",
+          "desc": "Donut, stacked, area, heatmap and waterfall."
+        },
+        {
+          "term": "Brand kits",
+          "desc": "Contrast-checked palettes, logos and footers."
+        },
+        {
+          "term": "Unified diffs",
+          "desc": "Line numbers, hunks and syntax colour."
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "id": "compare",
+      "kicker": "WHY NOW",
+      "title": "Before and after",
+      "left": {
+        "title": "Slides by hand",
+        "tone": "bad",
+        "rows": [
+          "Hours aligning boxes",
+          "Broken export on every edit",
+          "No automated checks"
+        ]
+      },
+      "right": {
+        "title": "Agent-written decks",
+        "tone": "good",
+        "rows": [
+          "Typed JSON layouts",
+          "Deterministic PNG, PDF and video",
+          "Contract checks before render"
+        ]
+      },
+      "note": "Agents get constraints; the renderer keeps the taste."
+    },
+    {
+      "type": "timeline",
+      "id": "plan",
+      "kicker": "LAUNCH PLAN",
+      "title": "Countdown",
+      "items": [
+        {
+          "date": "T-7",
+          "title": "Private preview",
+          "detail": "Design partners",
+          "status": "done"
+        },
+        {
+          "date": "T-0",
+          "title": "Public launch",
+          "detail": "Docs and demo video",
+          "status": "active"
+        },
+        {
+          "date": "T+7",
+          "title": "Community round",
+          "detail": "Templates and webinar",
+          "status": "planned"
+        }
+      ],
+      "note": "One active milestone keeps the launch focused."
+    },
+    {
+      "type": "kpi_grid",
+      "id": "targets",
+      "kicker": "TARGETS",
+      "title": "What success looks like",
+      "items": [
+        {
+          "value": "500",
+          "label": "Decks built in week one",
+          "delta": "goal",
+          "tone": "accent",
+          "icon": "activity"
+        },
+        {
+          "value": "99.9%",
+          "label": "Successful builds",
+          "delta": "SLO",
+          "tone": "good",
+          "icon": "shield-check"
+        },
+        {
+          "value": "4 min",
+          "label": "Median time to first deck",
+          "delta": "-50%",
+          "tone": "good",
+          "icon": "cpu"
+        }
+      ],
+      "note": "Targets are measured from the launch day."
+    },
+    {
+      "type": "flow",
+      "id": "loop",
+      "kicker": "HOW IT WORKS",
+      "title": "From prompt to pixels",
+      "steps": [
+        {
+          "name": "Write",
+          "desc": "deck.json"
+        },
+        {
+          "name": "Check",
+          "desc": "budgets + geometry"
+        },
+        {
+          "name": "Build",
+          "desc": "PNG, PDF, video"
+        },
+        {
+          "name": "Present",
+          "desc": "one native window"
+        }
+      ],
+      "note": "The agent edits JSON; the contract keeps every slide inside its frame."
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "Ship the launch.",
+        "Share the deck."
+      ],
+      "lead": "Try it today with one command.",
+      "url": "product-launch.json"
+    }
+  ]
+}

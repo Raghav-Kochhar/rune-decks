@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "title": "Architecture RFC",
+  "max_slides": 8,
+  "slides": [
+    {
+      "type": "cover",
+      "id": "cover",
+      "kicker": "ARCHITECTURE RFC",
+      "title": [
+        "A proposal,",
+        "ready to review."
+      ],
+      "lead": "Context, design, trade-offs and the rollout plan in one deck.",
+      "meta": "RFC / draft"
+    },
+    {
+      "type": "statement",
+      "id": "thesis",
+      "lines": [
+        "One decision per slide.",
+        "Every claim testable."
+      ],
+      "note": "State the recommendation up front, then earn it with evidence."
+    },
+    {
+      "type": "bullets",
+      "notes": "Scope boundaries are part of the design.",
+      "id": "goals",
+      "kicker": "CONTEXT",
+      "title": "Goals and non-goals",
+      "items": [
+        {
+          "term": "Latency",
+          "desc": "Cut p99 latency below 50 ms without new vendors."
+        },
+        {
+          "term": "Compatibility",
+          "desc": "Keep the data model unchanged for callers."
+        },
+        {
+          "term": "Non-goal",
+          "desc": "Multi-region active-active in this phase."
+        }
+      ]
+    },
+    {
+      "type": "mermaid",
+      "id": "diagram",
+      "kicker": "DESIGN",
+      "title": "Request path",
+      "source": "flowchart LR\n  Client --> Gateway\n  Gateway --> Cache\n  Cache --> Service\n  Service --> Store",
+      "note": "Rendered natively from Mermaid with rune-mermaid."
+    },
+    {
+      "type": "table",
+      "id": "tradeoffs",
+      "kicker": "TRADE-OFFS",
+      "title": "Options compared",
+      "headers": [
+        "Option",
+        "Latency",
+        "Risk"
+      ],
+      "rows": [
+        [
+          "Cache read-through",
+          "Low",
+          "Stampede on cold keys"
+        ],
+        [
+          "Read replica",
+          "Medium",
+          "Replication lag"
+        ],
+        [
+          "Do nothing",
+          "High",
+          "Growth breaks SLO"
+        ]
+      ],
+      "note": "Pick read-through with single-flight loading."
+    },
+    {
+      "type": "bullets",
+      "notes": "Each step has a measurable exit condition.",
+      "id": "rollout",
+      "kicker": "ROLLOUT",
+      "title": "Migration in three steps",
+      "items": [
+        {
+          "term": "Shadow",
+          "desc": "Compare cache responses in production for a week."
+        },
+        {
+          "term": "Canary",
+          "desc": "Route ten percent of traffic behind a flag."
+        },
+        {
+          "term": "Flip",
+          "desc": "Raise to one hundred percent with instant rollback."
+        }
+      ]
+    },
+    {
+      "type": "flow",
+      "id": "decisions",
+      "kicker": "NEXT",
+      "title": "What we need approved",
+      "steps": [
+        {
+          "name": "Scope",
+          "desc": "one service"
+        },
+        {
+          "name": "Owner",
+          "desc": "platform team"
+        },
+        {
+          "name": "Date",
+          "desc": "two weeks"
+        }
+      ],
+      "note": "Approval unblocks the canary build."
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "Decide.",
+        "Then build."
+      ],
+      "lead": "Questions and objections welcome.",
+      "url": "architecture-rfc.json"
+    }
+  ]
+}

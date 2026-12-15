@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "title": "Rune Deck - Split and Light",
+  "theme": "light",
+  "max_slides": 4,
+  "slides": [
+    {
+      "type": "cover",
+      "notes": "This deck demonstrates the split layout in the light theme preset.",
+      "id": "cover",
+      "kicker": "SPLIT LAYOUT / LIGHT THEME",
+      "title": [
+        "Two panes.",
+        "One contract."
+      ],
+      "lead": "Split slides pair compact panes side by side, shown here in the light theme.",
+      "meta": "split layout · light theme · 30 layouts total"
+    },
+    {
+      "type": "split",
+      "notes": "Left is a Mermaid flowchart, right is highlighted Rust. Both panes share the audience's attention and the same audit.",
+      "id": "split-diagram-code",
+      "kicker": "MERMAID + CODE",
+      "title": "Pair a diagram with its implementation",
+      "ratio": "55:45",
+      "left": {
+        "type": "mermaid",
+        "source": "flowchart LR\n  D[Deck] --> P(Parse)\n  P --> V{Validate}\n  V -->|pass| R[Render]\n  V -->|fail| E[Report]"
+      },
+      "right": {
+        "type": "code",
+        "lang": "rust",
+        "label": "rust",
+        "code": [
+          "fn render(deck: &Deck) {",
+          "    let tree = view(deck);",
+          "    check(&tree);",
+          "    draw(tree);",
+          "}"
+        ],
+        "filename": "render.rs",
+        "highlight": [
+          3
+        ]
+      },
+      "note": "Both panes stay inside the same budget checks and reveal contract."
+    },
+    {
+      "type": "split",
+      "notes": "Swap the ratio to give prose or data more room without changing layout code.",
+      "id": "split-bullets-bars",
+      "kicker": "BULLETS + BARS",
+      "title": "Put the argument beside the evidence",
+      "ratio": "45:55",
+      "left": {
+        "type": "bullets",
+        "items": [
+          {
+            "term": "Typed panes",
+            "desc": "Two compact layouts share one frame."
+          },
+          {
+            "term": "Ratio control",
+            "desc": "Left and right widths add up to 100."
+          },
+          {
+            "term": "One audit",
+            "desc": "Both panes are budgeted before export."
+          }
+        ]
+      },
+      "right": {
+        "type": "bars",
+        "unit": "ms",
+        "items": [
+          {
+            "label": "Layout",
+            "value": 4.0
+          },
+          {
+            "label": "Paint",
+            "value": 6.0
+          },
+          {
+            "label": "GPU",
+            "value": 8.0
+          },
+          {
+            "label": "Present",
+            "value": 2.0
+          }
+        ]
+      },
+      "note": "Adjust the ratio to trade prose against data without breaking the frame."
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "Two panes.",
+        "Any theme."
+      ],
+      "lead": "Pick a ratio, keep the contract, ship the deck.",
+      "url": "examples/split-deck.json"
+    }
+  ]
+}

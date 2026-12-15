@@ -1,0 +1,3 @@
+metric,target
+p95 upload seconds,20
+cache hit rate %,95

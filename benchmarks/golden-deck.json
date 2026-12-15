@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "title": "Incremental snapshot storage",
+  "theme": "paper",
+  "slides": [
+    {
+      "type": "cover",
+      "id": "cover",
+      "kicker": "ARCHITECTURE RFC",
+      "title": [
+        "Incremental",
+        "snapshot storage"
+      ],
+      "lead": "Cut build cache uploads without hurting hit rates.",
+      "meta": "Platform engineering"
+    },
+    {
+      "type": "bullets",
+      "notes": "Start with the cost everyone feels in CI.",
+      "id": "today",
+      "kicker": "TODAY",
+      "title": "Full uploads are the bottleneck",
+      "items": [
+        {
+          "term": "41 s median upload",
+          "desc": "Every build re-uploads the complete cache."
+        },
+        {
+          "term": "Duplicated bytes",
+          "desc": "Targets share most inputs but store separate copies."
+        },
+        {
+          "term": "Storage growth",
+          "desc": "Cache growth tracks total builds, not unique content."
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "id": "proposal",
+      "kicker": "PROPOSAL",
+      "title": "Content-addressed chunks",
+      "left": {
+        "type": "mermaid",
+        "source": "flowchart LR\n  B[build] --> H[hash chunks]\n  H --> U[upload missing]\n  U --> M[manifest]"
+      },
+      "right": {
+        "type": "code",
+        "lang": "rust",
+        "code": [
+          "fn upload(build: &Build) {",
+          "    let chunks = split(build);",
+          "    put_missing(&chunks);",
+          "    save_manifest(&chunks);",
+          "}"
+        ],
+        "filename": "chunk.rs"
+      },
+      "note": "1 MiB average chunks deduplicate across targets."
+    },
+    {
+      "type": "bars",
+      "id": "impact",
+      "kicker": "IMPACT",
+      "title": "Median upload time by phase",
+      "unit": "s",
+      "items": [
+        {
+          "label": "Baseline",
+          "value": 41.0
+        },
+        {
+          "label": "Shadow",
+          "value": 24.0
+        },
+        {
+          "label": "Rollout",
+          "value": 18.0
+        }
+      ],
+      "note": "Measured on representative repository sizes."
+    },
+    {
+      "type": "table",
+      "id": "guardrail",
+      "kicker": "GUARDRAIL",
+      "title": "Rollout gates",
+      "data": {
+        "src": "golden-metrics.csv",
+        "fresh_within_secs": 31536000,
+        "columns": [
+          {
+            "field": "metric",
+            "label": "Metric"
+          },
+          {
+            "field": "target",
+            "label": "Target"
+          }
+        ]
+      },
+      "assert": [
+        {
+          "expr": "rows.len >= 2",
+          "message": "keep both rollout gates"
+        },
+        {
+          "expr": "rows[0].target <= 20",
+          "message": "p95 gate is 20 seconds"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "type": "compare",
+      "id": "risks",
+      "kicker": "RISKS",
+      "title": "What could go wrong",
+      "left": {
+        "title": "Metadata index",
+        "tone": "bad",
+        "rows": [
+          "More objects to list",
+          "Shard by repository"
+        ]
+      },
+      "right": {
+        "title": "Garbage collection",
+        "tone": "good",
+        "rows": [
+          "Mark manifests first",
+          "Sweep unreferenced chunks"
+        ]
+      },
+      "note": "Both risks have a clear owner and mitigation."
+    },
+    {
+      "type": "timeline",
+      "id": "rollout",
+      "kicker": "ROLLOUT",
+      "title": "Two-week shadow then allowlist",
+      "items": [
+        {
+          "date": "Week 1",
+          "title": "Shadow writes",
+          "detail": "Compare upload times",
+          "status": "done"
+        },
+        {
+          "date": "Week 2",
+          "title": "Verify hit rate",
+          "detail": "No regression allowed",
+          "status": "active"
+        },
+        {
+          "date": "Week 3",
+          "title": "Allowlist flip",
+          "detail": "Ten repositories first",
+          "status": "planned"
+        }
+      ],
+      "note": "Rollback is a config flag per repository."
+    },
+    {
+      "type": "kpi_grid",
+      "id": "metrics",
+      "kicker": "TARGETS",
+      "title": "Success metrics",
+      "items": [
+        {
+          "value": "20 s",
+          "label": "p95 upload latency",
+          "delta": "-21 s",
+          "tone": "good",
+          "icon": "timer"
+        },
+        {
+          "value": "64%",
+          "label": "Less storage growth",
+          "delta": "per quarter",
+          "tone": "accent",
+          "icon": "database"
+        }
+      ],
+      "note": "Tracked weekly in the build dashboard."
+    },
+    {
+      "type": "statement",
+      "id": "decision",
+      "lines": [
+        "Approve shadow writes",
+        "for two weeks."
+      ],
+      "note": "Ask for one decision only."
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "Ship smaller",
+        "uploads."
+      ],
+      "lead": "Questions and review comments welcome.",
+      "url": "benchmarks/golden-deck.json"
+    }
+  ]
+}

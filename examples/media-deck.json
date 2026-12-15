@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "title": "Media Deck",
+  "theme": "paper",
+  "max_slides": 4,
+  "slides": [
+    {
+      "type": "cover",
+      "id": "cover",
+      "kicker": "MEDIA",
+      "title": [
+        "Video and audio,",
+        "native."
+      ],
+      "lead": "One media layout: sandboxed files, poster fallback, native playback.",
+      "meta": "deck.json / media layout"
+    },
+    {
+      "type": "media",
+      "id": "video",
+      "kicker": "VIDEO",
+      "title": "Native video playback",
+      "kind": "video",
+      "src": "assets/demo.mp4",
+      "poster": "assets/line.png",
+      "alt": "Video poster showing a line chart",
+      "note": "The poster renders in headless exports; the window plays the MP4."
+    },
+    {
+      "type": "media",
+      "id": "audio",
+      "kicker": "AUDIO",
+      "title": "Narrated slide",
+      "kind": "audio",
+      "src": "assets/tone.wav",
+      "alt": "One second tone",
+      "waveform": true,
+      "captions": "assets/tone.vtt",
+      "note": "Audio plays only while its slide is active."
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "Play anything.",
+        "Check everything."
+      ],
+      "lead": "Media is sandboxed and posters keep exports deterministic.",
+      "url": "docs/catalogue.md"
+    }
+  ]
+}

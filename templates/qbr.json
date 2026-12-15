@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0",
+  "title": "Quarterly Business Review",
+  "max_slides": 9,
+  "slides": [
+    {
+      "type": "cover",
+      "id": "cover",
+      "kicker": "Q4 REVIEW",
+      "title": [
+        "The quarter,",
+        "in six slides."
+      ],
+      "lead": "Results, pipeline and the plan for next quarter.",
+      "meta": "QBR / leadership"
+    },
+    {
+      "type": "kpi_grid",
+      "id": "scorecard",
+      "kicker": "SCORECARD",
+      "title": "Quarter at a glance",
+      "items": [
+        {
+          "value": "99.95%",
+          "label": "Uptime",
+          "delta": "+0.2 pp",
+          "tone": "good",
+          "trend": [
+            99.7,
+            99.8,
+            99.85,
+            99.9,
+            99.95
+          ],
+          "icon": "shield-check"
+        },
+        {
+          "value": "38 ms",
+          "label": "p99 cold start",
+          "delta": "-62%",
+          "tone": "good",
+          "icon": "cpu"
+        },
+        {
+          "value": "$1.42",
+          "label": "Cost per million requests",
+          "delta": "-18%",
+          "tone": "accent",
+          "icon": "activity"
+        }
+      ],
+      "note": "Three metrics that matter, each with a delta."
+    },
+    {
+      "type": "stacked",
+      "id": "revenue",
+      "kicker": "REVENUE",
+      "title": "Quarterly revenue by region",
+      "unit": "M",
+      "labels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "series": [
+        {
+          "label": "North",
+          "values": [
+            12.0,
+            15.0,
+            18.0,
+            21.0
+          ]
+        },
+        {
+          "label": "Europe",
+          "values": [
+            9.0,
+            11.0,
+            13.0,
+            15.0
+          ]
+        },
+        {
+          "label": "Asia",
+          "values": [
+            6.0,
+            8.0,
+            11.0,
+            14.0
+          ]
+        }
+      ],
+      "note": "North leads growth for the fourth quarter in a row."
+    },
+    {
+      "type": "table",
+      "id": "pipeline",
+      "kicker": "PIPELINE",
+      "title": "Largest open opportunities",
+      "headers": [
+        "Account",
+        "Stage",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Acme Labs",
+          "Negotiation",
+          "$180k"
+        ],
+        [
+          "Northwind",
+          "Technical review",
+          "$120k"
+        ],
+        [
+          "Globex",
+          "Proposal",
+          "$90k"
+        ]
+      ],
+      "note": "Weighted pipeline is up fourteen percent."
+    },
+    {
+      "type": "waterfall",
+      "id": "bridge",
+      "kicker": "BRIDGE",
+      "title": "From last quarter to this one",
+      "unit": "k",
+      "steps": [
+        {
+          "label": "Start",
+          "value": 120.0,
+          "kind": "total"
+        },
+        {
+          "label": "New logos",
+          "value": 34.0,
+          "kind": "delta"
+        },
+        {
+          "label": "Expansion",
+          "value": 18.0,
+          "kind": "delta"
+        },
+        {
+          "label": "Churn",
+          "value": -22.0,
+          "kind": "delta"
+        },
+        {
+          "label": "Downgrades",
+          "value": -9.0,
+          "kind": "delta"
+        },
+        {
+          "label": "End",
+          "value": 141.0,
+          "kind": "total"
+        }
+      ],
+      "note": "Expansion more than offsets churn and downgrades."
+    },
+    {
+      "type": "timeline",
+      "id": "milestones",
+      "kicker": "MILESTONES",
+      "title": "Next quarter",
+      "items": [
+        {
+          "date": "JAN",
+          "title": "Enterprise SSO",
+          "detail": "Ship SAML and SCIM",
+          "status": "planned"
+        },
+        {
+          "date": "FEB",
+          "title": "Audit log export",
+          "detail": "Stream to S3 and Splunk",
+          "status": "planned"
+        },
+        {
+          "date": "MAR",
+          "title": "EU region",
+          "detail": "Data residency launch",
+          "status": "planned"
+        }
+      ],
+      "note": "Dates are targets, not commitments."
+    },
+    {
+      "type": "bullets",
+      "notes": "Each ask has an owner and a date.",
+      "id": "asks",
+      "kicker": "ASKS",
+      "title": "Where we need help",
+      "items": [
+        {
+          "term": "Hiring",
+          "desc": "Approve two backend roles for the EU region."
+        },
+        {
+          "term": "Pricing",
+          "desc": "Sign off on usage-based tiers for Q1."
+        },
+        {
+          "term": "Partners",
+          "desc": "Introduce two regional resellers."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "Results first.",
+        "Plan second."
+      ],
+      "lead": "Discussion and next steps.",
+      "url": "qbr.json"
+    }
+  ]
+}

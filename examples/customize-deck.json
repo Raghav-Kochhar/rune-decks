@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.0",
+  "title": "{{org}} release",
+  "theme": "light",
+  "vars": {
+    "org": "Acme Labs",
+    "release": "v1.4"
+  },
+  "style": {
+    "background": {
+      "kind": "dots",
+      "opacity": 0.06
+    },
+    "transition": "fade"
+  },
+  "max_slides": 6,
+  "slides": [
+    {
+      "type": "cover",
+      "notes": "One deck can change theme, accent and background per slide without touching the renderer.",
+      "id": "cover",
+      "style": {
+        "theme": "dark",
+        "accent": "#FBBF24",
+        "background": {
+          "kind": "dots",
+          "opacity": 0.14
+        }
+      },
+      "kicker": "{{org}} / RELEASE BRIEF",
+      "title": [
+        "{{release}}",
+        "Atlas launch"
+      ],
+      "lead": "A themed bento briefing built from one typed JSON file.",
+      "meta": "{{slide_count}} slides · {{org}} · {{release}}"
+    },
+    {
+      "type": "bento",
+      "notes": "This bento grid inherits the light theme with a teal accent, a faint grid backdrop and a callout pane.",
+      "id": "bento-light",
+      "style": {
+        "accent": "#0F766E",
+        "background": {
+          "kind": "grid",
+          "opacity": 0.06
+        }
+      },
+      "kicker": "AT A GLANCE",
+      "title": "{{release}} in one frame",
+      "cells": [
+        {
+          "col": 1,
+          "row": 1,
+          "col_span": 7,
+          "row_span": 4,
+          "pane": {
+            "type": "line",
+            "unit": "ms",
+            "labels": [
+              "0.8",
+              "0.9",
+              "1.0",
+              "1.1"
+            ],
+            "series": [
+              {
+                "label": "p50",
+                "values": [
+                  48.0,
+                  39.0,
+                  31.0,
+                  24.0
+                ]
+              },
+              {
+                "label": "p99",
+                "values": [
+                  126.0,
+                  101.0,
+                  84.0,
+                  63.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "col": 8,
+          "row": 1,
+          "col_span": 5,
+          "row_span": 2,
+          "pane": {
+            "type": "stat",
+            "value": "24 ms",
+            "label": "p50 cold start",
+            "trend": [
+              48.0,
+              39.0,
+              31.0,
+              24.0
+            ]
+          }
+        },
+        {
+          "col": 8,
+          "row": 3,
+          "col_span": 5,
+          "row_span": 4,
+          "pane": {
+            "type": "kpi_grid",
+            "items": [
+              {
+                "value": "99.95%",
+                "label": "Uptime",
+                "delta": "+0.2 pp",
+                "tone": "good",
+                "icon": "activity"
+              }
+            ]
+          }
+        },
+        {
+          "col": 1,
+          "row": 5,
+          "col_span": 7,
+          "row_span": 2,
+          "pane": {
+            "type": "callout",
+            "tone": "good",
+            "icon": "shield-check",
+            "title": "Zero regressions",
+            "body": "All headless tests stay green and every pane fits its budget."
+          }
+        }
+      ],
+      "note": "Four typed panes on a 12x6 grid, each with its own budget."
+    },
+    {
+      "type": "bento",
+      "notes": "The next slide flips to the dark theme with a sky accent and minimal chrome.",
+      "id": "bento-dark",
+      "style": {
+        "theme": "dark",
+        "accent": "#7DD3FC",
+        "chrome": "minimal",
+        "background": {
+          "kind": "grid",
+          "opacity": 0.09
+        }
+      },
+      "kicker": "UNDER THE HOOD",
+      "title": "Code and wiring, side by side",
+      "cells": [
+        {
+          "col": 1,
+          "row": 1,
+          "col_span": 6,
+          "row_span": 6,
+          "pane": {
+            "type": "code",
+            "lang": "rust",
+            "label": "rust",
+            "code": [
+              "fn render(deck: &Deck) {",
+              "    let style = deck.style(i);",
+              "    let pal = resolve(style);",
+              "    paint(&deck.slides[i], pal);",
+              "}"
+            ],
+            "filename": "render.rs",
+            "highlight": [
+              2
+            ]
+          }
+        },
+        {
+          "col": 7,
+          "row": 1,
+          "col_span": 6,
+          "row_span": 2,
+          "pane": {
+            "type": "stat",
+            "value": "30",
+            "label": "layouts, one contract",
+            "trend": [
+              12.0,
+              18.0,
+              22.0,
+              26.0,
+              30.0
+            ]
+          }
+        },
+        {
+          "col": 7,
+          "row": 3,
+          "col_span": 6,
+          "row_span": 4,
+          "pane": {
+            "type": "bullets",
+            "items": [
+              {
+                "term": "Variables",
+                "desc": "Fill titles, notes and metadata from one map."
+              },
+              {
+                "term": "Includes",
+                "desc": "Share slide fragments across decks in the same folder."
+              },
+              {
+                "term": "Style cascade",
+                "desc": "[icon:palette] Theme, accent, chrome and backdrop layer per slide [badge:CASCADE|accent]."
+              }
+            ]
+          }
+        }
+      ],
+      "note": "No chrome except the progress bar; every pane keeps its contrast."
+    },
+    {
+      "type": "cards",
+      "notes": "Three pillar cards show icons, badges, body copy and a featured card highlighted by its accent.",
+      "id": "cards",
+      "kicker": "BUILDING BLOCKS",
+      "title": "Everything is a typed object",
+      "items": [
+        {
+          "icon": "layout-grid",
+          "title": "Typed layouts",
+          "body": "Thirty layouts share one checked schema, never freeform pixels.",
+          "tone": "accent",
+          "badge": "Core"
+        },
+        {
+          "icon": "palette",
+          "title": "Per-slide style",
+          "body": "Change theme, accent, chrome and backdrop for any slide.",
+          "tone": "good",
+          "badge": "Style",
+          "featured": true
+        },
+        {
+          "icon": "layers",
+          "title": "Bento grids",
+          "body": "Compose asymmetric dashboards from compact typed panes.",
+          "tone": "neutral",
+          "badge": "New"
+        }
+      ],
+      "note": "Cards, matrix, bento, split and callouts all inherit the same style cascade."
+    },
+    {
+      "type": "matrix_2x2",
+      "notes": "Items sit at normalized x/y coordinates; labels nudge to stay clear of quadrant headers and each other.",
+      "id": "matrix",
+      "style": {
+        "transition": "push"
+      },
+      "kicker": "PRIORITIZE",
+      "title": "What to build next",
+      "x_axis": [
+        "Low effort",
+        "High effort"
+      ],
+      "y_axis": [
+        "Low impact",
+        "High impact"
+      ],
+      "quadrants": [
+        "Quick wins",
+        "Big bets",
+        "Fill-ins",
+        "Avoid"
+      ],
+      "items": [
+        {
+          "label": "Inline badges",
+          "x": 0.22,
+          "y": 0.82,
+          "tone": "good"
+        },
+        {
+          "label": "Custom fonts",
+          "x": 0.58,
+          "y": 0.9,
+          "tone": "accent"
+        },
+        {
+          "label": "RTL packs",
+          "x": 0.84,
+          "y": 0.42,
+          "tone": "neutral"
+        },
+        {
+          "label": "Theme gallery",
+          "x": 0.18,
+          "y": 0.3,
+          "tone": "bad"
+        }
+      ],
+      "note": "Normalized coordinates with deterministic label nudging."
+    },
+    {
+      "include": "shared/customize-end.json"
+    }
+  ]
+}

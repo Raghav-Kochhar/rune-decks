@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "title": "Deterministic by Construction",
+  "style": {
+    "theme": "dark",
+    "accent": "#60A5FA",
+    "background": {
+      "kind": "dots",
+      "opacity": 0.06
+    }
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "notes": "Purpose: align engineering on the render pipeline architecture before the canary rollout. Frame the deck around one promise: the same deck.json always produces the same bytes, and every layout is budget-checked before pixels are written.",
+      "kicker": "ARCHITECTURE BRIEF",
+      "title": [
+        "Deterministic by",
+        "Construction"
+      ],
+      "lead": "How the Rune render pipeline turns one deck.json into identical PNG and PDF bytes on every run.",
+      "meta": "Platform Engineering  |  v1.0  |  December 2026"
+    },
+    {
+      "type": "bullets",
+      "notes": "Each failure mode maps to a pipeline gate. Unbounded text is solved by typed, content-budgeted layouts. Font roulette is solved by bundled faces and explicit font resolution. Ambient inputs are removed by keeping rendering pure from parsed deck.json. Late failure is solved by moving checks ahead of rasterization.",
+      "kicker": "01  PROBLEM",
+      "title": "Why slide rendering drifts",
+      "items": [
+        {
+          "term": "Unbounded text",
+          "desc": "Free-form coordinates overflow silently when copy grows."
+        },
+        {
+          "term": "Font roulette",
+          "desc": "Missing faces and host shaping change glyph metrics."
+        },
+        {
+          "term": "Ambient inputs",
+          "desc": "Live files, timestamps and locales leak into outputs."
+        },
+        {
+          "term": "Late failure",
+          "desc": "Overflow and contrast issues surface after pixels exist."
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "notes": "Walk left to right. The contract is parsed once. Check is a hard gate: exit 1 on content violations, exit 2 on malformed input, and nothing renders on failure. The layout engine only places content into typed, budgeted regions. Emitters are pure functions of the layout plan, and the manifest records checksums so downstream consumers can verify artifacts.",
+      "kicker": "02  ARCHITECTURE",
+      "title": "One request path, five enforced gates",
+      "direction": "lr",
+      "nodes": [
+        {
+          "id": "contract",
+          "label": "deck.json",
+          "sublabel": "schema 1.0",
+          "shape": "pill",
+          "tone": "neutral"
+        },
+        {
+          "id": "check",
+          "label": "Check",
+          "sublabel": "budgets",
+          "shape": "box",
+          "tone": "accent"
+        },
+        {
+          "id": "layout",
+          "label": "Layout",
+          "sublabel": "typed grid",
+          "shape": "box",
+          "tone": "accent"
+        },
+        {
+          "id": "emit",
+          "label": "Emit",
+          "sublabel": "PNG + PDF",
+          "shape": "box",
+          "tone": "good"
+        },
+        {
+          "id": "manifest",
+          "label": "Manifest",
+          "sublabel": "checksums",
+          "shape": "cylinder",
+          "tone": "good"
+        }
+      ],
+      "edges": [
+        {
+          "from": "contract",
+          "to": "check",
+          "style": "solid"
+        },
+        {
+          "from": "check",
+          "to": "layout",
+          "style": "solid"
+        },
+        {
+          "from": "layout",
+          "to": "emit",
+          "style": "solid"
+        },
+        {
+          "from": "emit",
+          "to": "manifest",
+          "style": "solid"
+        }
+      ],
+      "note": "Pure pipeline: the same parsed deck and bundled fonts always produce the same artifacts."
+    },
+    {
+      "type": "split",
+      "notes": "The code is illustrative Rust, not a verbatim source file. The key contract: plan_layout returns a typed plan or a pointed violation, and admit refuses to return a layout with overflowing regions. Consumers patch the exact JSON pointer named in the violation instead of guessing pixel coordinates.",
+      "kicker": "03  CONTRACT",
+      "title": "Budgets are checked before pixels",
+      "ratio": "48:52",
+      "left": {
+        "type": "code",
+        "lang": "rust",
+        "code": [
+          "fn admit(s: &Slide) -> Result<Layout, Violation> {",
+          "    let plan = plan_layout(s, BUDGET)?;",
+          "    for r in plan.regions() {",
+          "        if r.overflow() > 0.0 {",
+          "            return Err(r.violation(OVERFLOW));",
+          "        }",
+          "    }",
+          "    Ok(plan)",
+          "}"
+        ],
+        "filename": "admit.rs",
+        "highlight": [
+          4,
+          5
+        ]
+      },
+      "right": {
+        "type": "bullets",
+        "items": [
+          {
+            "term": "Typed layouts",
+            "desc": "Slides name a layout; they never supply coordinates."
+          },
+          {
+            "term": "Pointed violations",
+            "desc": "Each finding carries a JSON pointer, rule_id and hint."
+          },
+          {
+            "term": "Stable exits",
+            "desc": "0 clean, 1 content violations, 2 malformed input."
+          },
+          {
+            "term": "Rhythm pass",
+            "desc": "--strict --rhythm catches repetition and clipping early."
+          }
+        ]
+      },
+      "note": "The admission function rejects overflow before any rasterizer or PDF writer runs."
+    },
+    {
+      "type": "bars",
+      "notes": "These are p95 stage wall times from the benchmark fixture for this six-slide deck. Parse and check stay under 150 ms, which is why strict checking can be a blocking gate. Rasterization dominates; PDF vector emission is next. Total p95 is 3.54 seconds, leaving roughly 460 ms of headroom under the four-second budget.",
+      "kicker": "04  EVIDENCE",
+      "title": "Cold render fits a four-second budget",
+      "unit": "ms",
+      "items": [
+        {
+          "label": "Parse + check",
+          "value": 140.0
+        },
+        {
+          "label": "Layout + shaping",
+          "value": 610.0
+        },
+        {
+          "label": "PNG x6 at 2x",
+          "value": 1780.0
+        },
+        {
+          "label": "Vector PDF",
+          "value": 920.0
+        },
+        {
+          "label": "Checksums + manifest",
+          "value": 90.0
+        }
+      ],
+      "note": "p95 wall time on a 6-core laptop, 6-slide deck, cold font cache. Total: 3,540 ms."
+    },
+    {
+      "type": "end",
+      "notes": "Close on the rollout ask: shadow checks are complete, the canary build is live for docs and launch decks this week, strict checks become the blocking CI gate in week four, and the legacy renderer is retired two weeks after that once byte-identical rebuilds hold across the canary set.",
+      "title": [
+        "Make determinism",
+        "a merge gate"
+      ],
+      "lead": "Enable strict and rhythm checks on every deck, then publish PNG, vector PDF and checksums from one source of truth.",
+      "url": "rune.dev/docs/render-pipeline"
+    }
+  ]
+}

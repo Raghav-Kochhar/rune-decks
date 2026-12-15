@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "title": "Agent Deck",
+  "slides": [
+    {
+      "type": "cover",
+      "notes": "Open with the point: the deck is a file, not a binary.",
+      "kicker": "AGENT DECK  /  2026",
+      "title": [
+        "A deck an",
+        "agent wrote."
+      ],
+      "lead": "Five slides of JSON. No Rust, no rebuild, one command to check it.",
+      "meta": "deck.json  /  checked by deck-check"
+    },
+    {
+      "type": "bullets",
+      "kicker": "THE LOOP",
+      "title": "What the agent controls",
+      "items": [
+        {
+          "term": "Copy",
+          "desc": "Every string lives in the file, measured **as it loads**; read [the guide](https://rune.dev)."
+        },
+        {
+          "term": "Order",
+          "desc": "Slides are an `array`; move one and the deck follows."
+        },
+        {
+          "term": "Reveal",
+          "desc": "Thresholds build a code block or a list in place."
+        }
+      ],
+      "reveal": [
+        2
+      ]
+    },
+    {
+      "type": "section",
+      "id": "part-two",
+      "kicker": "PART TWO",
+      "number": "02",
+      "title": "The format",
+      "note": "Nine layouts, one contract, no rebuild."
+    },
+    {
+      "type": "code",
+      "kicker": "THE FORMAT",
+      "title": "Code is an array of lines",
+      "lang": "rust",
+      "label": "rust",
+      "code": [
+        "fn main() {",
+        "    let deck = Deck::load(\"deck.json\")?;",
+        "    for slide in deck.slides {",
+        "        println!(\"{}\", slide.label());",
+        "    }",
+        "}"
+      ],
+      "note": "One array entry per line, so nothing needs escaping and diffs stay readable.",
+      "diff": false,
+      "reveal": [
+        4
+      ]
+    },
+    {
+      "type": "code",
+      "kicker": "SIX LANGUAGES",
+      "title": "Python, TypeScript, JSON, SQL",
+      "lang": "python",
+      "label": "python",
+      "code": [
+        "def build(deck: Deck) -> None:",
+        "    for slide in deck.slides:",
+        "        print(slide.label())",
+        "",
+        "build(Deck.load('deck.json'))"
+      ],
+      "note": "Rust and shell are joined by Python, TypeScript, JSON and SQL; `text` stays plain.",
+      "diff": false,
+      "reveal": [
+        3
+      ]
+    },
+    {
+      "type": "table",
+      "notes": "If asked about charts: data-driven bars are the next primitive.",
+      "kicker": "CONTENT",
+      "title": "What agents can put on a slide",
+      "headers": [
+        "Primitive",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Text, code, tables",
+          "now"
+        ],
+        [
+          "Images, charts",
+          "next"
+        ],
+        [
+          "Notes, presenter",
+          "later"
+        ]
+      ],
+      "note": "Tables are pure text: no assets, no decoding, auditable like everything else."
+    },
+    {
+      "type": "line",
+      "id": "scatter",
+      "kicker": "MEASURED",
+      "title": "Points are enough",
+      "unit": "ms",
+      "labels": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "series": [
+        {
+          "label": "cold",
+          "values": [
+            92.0,
+            71.0,
+            58.0,
+            49.0,
+            44.0
+          ]
+        },
+        {
+          "label": "warm",
+          "values": [
+            31.0,
+            28.0,
+            26.0,
+            25.0,
+            24.0
+          ]
+        }
+      ],
+      "scatter": true,
+      "note": "Scatter mode drops the line but keeps the same axes."
+    },
+    {
+      "type": "diagram",
+      "id": "diagram",
+      "kicker": "ARCHITECTURE",
+      "title": "Inference request lifecycle",
+      "direction": "lr",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Client",
+          "shape": "pill",
+          "tone": "neutral"
+        },
+        {
+          "id": "router",
+          "label": "Router",
+          "sublabel": "p99 4ms",
+          "shape": "box",
+          "tone": "accent"
+        },
+        {
+          "id": "worker",
+          "label": "Worker",
+          "shape": "box",
+          "tone": "neutral"
+        },
+        {
+          "id": "cache",
+          "label": "KV cache",
+          "shape": "cylinder",
+          "tone": "good"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "router",
+          "label": "gRPC",
+          "style": "solid"
+        },
+        {
+          "from": "router",
+          "to": "worker",
+          "label": "batch",
+          "style": "solid"
+        },
+        {
+          "from": "worker",
+          "to": "cache",
+          "label": "read/write",
+          "style": "dashed",
+          "bidirectional": true
+        }
+      ],
+      "note": "Layered layout, deterministic anchors and arrowheads."
+    },
+    {
+      "type": "compare",
+      "kicker": "THE TRADE",
+      "title": "Typed layouts, runtime copy",
+      "left": {
+        "title": "Rust data",
+        "tone": "bad",
+        "rows": [
+          "Compile to change a word",
+          "Types catch typos",
+          "One deck per binary"
+        ]
+      },
+      "right": {
+        "title": "deck.json",
+        "tone": "good",
+        "rows": [
+          "Edit and restart",
+          "Schema and audit catch typos",
+          "Any deck, one binary"
+        ]
+      },
+      "note": "Layouts stay typed; only the content moved out."
+    },
+    {
+      "type": "end",
+      "title": [
+        "Edit the file.",
+        "Restart. Done."
+      ],
+      "lead": "deck-check measures every slide before it reaches a projector.",
+      "url": "deck.json"
+    }
+  ]
+}

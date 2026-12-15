@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0",
+  "title": "Expanded Charts",
+  "theme": "paper",
+  "slides": [
+    {
+      "type": "donut",
+      "id": "donut",
+      "kicker": "SHARE",
+      "title": "Where the render budget goes",
+      "items": [
+        {
+          "label": "Text shaping",
+          "value": 34.0
+        },
+        {
+          "label": "Layout",
+          "value": 26.0
+        },
+        {
+          "label": "Paint",
+          "value": 22.0
+        },
+        {
+          "label": "Input",
+          "value": 12.0
+        },
+        {
+          "label": "Other",
+          "value": 6.0
+        }
+      ],
+      "center_value": "60 fps",
+      "center_label": "steady frame",
+      "note": "Donut slices cycle through theme colours and list exact percentages."
+    },
+    {
+      "type": "stacked",
+      "id": "stacked",
+      "kicker": "COMPOSITION",
+      "title": "Quarterly revenue by region",
+      "unit": "M",
+      "labels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "series": [
+        {
+          "label": "North",
+          "values": [
+            12.0,
+            15.0,
+            18.0,
+            21.0
+          ]
+        },
+        {
+          "label": "Europe",
+          "values": [
+            9.0,
+            11.0,
+            13.0,
+            15.0
+          ]
+        },
+        {
+          "label": "Asia",
+          "values": [
+            6.0,
+            8.0,
+            11.0,
+            14.0
+          ]
+        }
+      ],
+      "note": "Stacked bars keep declaration order from the bottom up with totals on top."
+    },
+    {
+      "type": "area",
+      "id": "area",
+      "kicker": "TREND",
+      "title": "Weekly active agents",
+      "unit": "k",
+      "labels": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6"
+      ],
+      "series": [
+        {
+          "label": "Builds",
+          "values": [
+            4.0,
+            6.0,
+            5.0,
+            9.0,
+            12.0,
+            15.0
+          ]
+        },
+        {
+          "label": "Reviews",
+          "values": [
+            2.0,
+            3.0,
+            5.0,
+            6.0,
+            8.0,
+            11.0
+          ]
+        }
+      ],
+      "note": "Filled areas share one y-scale, markers and a 5% horizontal inset."
+    },
+    {
+      "type": "heatmap",
+      "id": "heatmap",
+      "kicker": "DISTRIBUTION",
+      "title": "Latency by region and hour",
+      "rows": [
+        "North",
+        "Europe",
+        "Asia",
+        "South"
+      ],
+      "cols": [
+        "00",
+        "06",
+        "12",
+        "18"
+      ],
+      "values": [
+        [
+          12.0,
+          18.0,
+          24.0,
+          16.0
+        ],
+        [
+          10.0,
+          14.0,
+          20.0,
+          15.0
+        ],
+        [
+          22.0,
+          26.0,
+          31.0,
+          28.0
+        ],
+        [
+          15.0,
+          19.0,
+          22.0,
+          17.0
+        ]
+      ],
+      "unit": "ms",
+      "show_values": true,
+      "note": "Cell fill interpolates panel to accent; ink flips for contrast."
+    },
+    {
+      "type": "waterfall",
+      "id": "waterfall",
+      "kicker": "BRIDGE",
+      "title": "From last quarter to this one",
+      "unit": "k",
+      "steps": [
+        {
+          "label": "Start",
+          "value": 120.0,
+          "kind": "total"
+        },
+        {
+          "label": "New logos",
+          "value": 34.0,
+          "kind": "delta"
+        },
+        {
+          "label": "Expansion",
+          "value": 18.0,
+          "kind": "delta"
+        },
+        {
+          "label": "Churn",
+          "value": -22.0,
+          "kind": "delta"
+        },
+        {
+          "label": "Downgrades",
+          "value": -9.0,
+          "kind": "delta"
+        },
+        {
+          "label": "End",
+          "value": 141.0,
+          "kind": "total"
+        }
+      ],
+      "note": "Totals anchor to zero; deltas float from the running total with connectors."
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "Every chart,",
+        "one contract."
+      ],
+      "lead": "Five chart primitives share the same theme, ticks and audit rules.",
+      "url": "docs/catalogue.md"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "title": "Unified Diff",
+  "theme": "paper",
+  "slides": [
+    {
+      "type": "code",
+      "id": "unified",
+      "kicker": "REVIEW",
+      "title": "Unified diffs get line numbers and hunks",
+      "lang": "rust",
+      "label": "rust",
+      "code": [
+        "--- a/src/player.rs",
+        "+++ b/src/player.rs",
+        "@@ -12,5 +12,6 @@ fn tick(&mut self) {",
+        "     let dt = now - self.last;",
+        "-    self.elapsed += dt;",
+        "+    if !self.paused {",
+        "+        self.elapsed += dt;",
+        "+    }",
+        "     self.last = now;"
+      ],
+      "note": "Prefixed diffs still work when no unified header is present.",
+      "diff": true,
+      "filename": "src/player.rs"
+    },
+    {
+      "type": "code",
+      "id": "languages",
+      "kicker": "HIGHLIGHT",
+      "title": "Go joins the built-in tokenizers",
+      "lang": "go",
+      "label": "go",
+      "code": [
+        "package main",
+        "",
+        "import \"fmt\"",
+        "",
+        "func main() {",
+        "    // exported names and raw strings",
+        "    fmt.Println(`hello, agents`)",
+        "}"
+      ],
+      "note": "Sixteen languages share one deterministic lexer.",
+      "diff": false,
+      "filename": "cmd/worker/main.go"
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "Read the diff.",
+        "Trust the deck."
+      ],
+      "lead": "Unified diffs stay readable, deterministic and inside the frame.",
+      "url": "docs/catalogue.md"
+    }
+  ]
+}

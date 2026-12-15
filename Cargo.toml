@@ -1,0 +1,182 @@
+[package]
+name = "rune-deck"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+authors = ["Raghav Kochhar"]
+repository = "https://github.com/Raghav-Kochhar/rune-decks"
+homepage = "https://github.com/Raghav-Kochhar/rune-decks"
+readme = "README.md"
+description = "A native technical presentation app built on Rune"
+
+[workspace]
+
+# One executable for the agent CLI, native presenter, headless renderer and CI gate.
+[[bin]]
+name = "deck"
+path = "src/main.rs"
+
+# Each dependency disables default features and enables only what this app uses.
+[dependencies.blake3]
+version = "1"
+default-features = false
+
+[dependencies.gray_matter]
+version = "0.3"
+default-features = false
+features = ["yaml"]
+
+[dependencies.hex]
+version = "0.4"
+default-features = false
+features = ["alloc"]
+
+[dependencies.hhmmss_rs]
+version = "0.1"
+
+[dependencies.html-escape]
+version = "0.3"
+default-features = false
+
+[dependencies.path-clean]
+version = "1"
+
+[dependencies.png]
+version = "0.18"
+
+[dependencies.image]
+version = "0.25"
+default-features = false
+features = ["jpeg", "gif", "webp", "png"]
+
+[dependencies.serde]
+version = "1"
+default-features = false
+features = ["derive", "std"]
+
+[dependencies.serde_json]
+version = "1"
+default-features = false
+features = ["std"]
+
+[dependencies.sha2]
+version = "0.11"
+default-features = false
+
+[dependencies.unidiff]
+version = "0.4"
+default-features = false
+
+[dependencies.shlex]
+version = "2"
+default-features = false
+
+[dependencies.slug]
+version = "0.1"
+
+[dependencies.winsplit]
+version = "0.1"
+default-features = false
+
+[dependencies.zip]
+version = "9"
+default-features = false
+
+[dependencies.walkdir]
+version = "2"
+
+[dependencies.pulldown-cmark]
+version = "0.13"
+default-features = false
+
+[dependencies.pulldown-cmark-to-cmark]
+version = "23"
+
+[dependencies.regex]
+version = "1"
+default-features = false
+
+[dependencies.textwrap]
+version = "0.16"
+default-features = false
+features = ["std", "smawk", "unicode-linebreak", "unicode-width"]
+
+[dependencies.krilla]
+version = "0.8"
+default-features = false
+features = ["raster-images"]
+
+[dependencies.parley]
+version = "0.12"
+default-features = false
+
+[dependencies.latex-rust]
+version = "3.0.3"
+default-features = false
+
+[dependencies.libm]
+version = "0.2"
+default-features = false
+
+[dependencies.lucide-icons]
+version = "1.91"
+
+[dependencies.roxmltree]
+version = "0.20"
+default-features = false
+
+[dependencies.vtt]
+version = "1.0"
+
+[dependencies.ttf-parser]
+version = "0.25"
+default-features = false
+features = ["std", "variable-fonts"]
+
+[dependencies.rune-highlights]
+path = "../rune-src/crates/rune-highlights"
+
+[dependencies.rune-mermaid]
+path = "../rune-src/crates/rune-mermaid"
+
+[dependencies]
+base64 = { version = "0.23.1", default-features = false, features = ["alloc"] }
+clap = { version = "4.6.10", default-features = false, features = ["std", "derive", "help", "usage", "error-context"] }
+csv = "1.4.0"
+json-patch = { version = "6.0.0", default-features = false }
+rhai = { version = "1.27.0", default-features = false }
+rune = { path = "../rune-src/crates/rune", default-features = false, features = [
+    "accessibility",
+    "png",
+    "media",
+    "audio-decode",
+    # Keep the headless flags (`--snap`, `--scene`, `--video`, `--script`) in release builds too:
+    # the export path is part of the product, not a debug convenience.
+    "tooling",
+] }
+schemars = { version = "1.2.3", default-features = false, features = ["derive", "std"] }
+strsim = "0.11.1"
+
+# Rune patches vendored crates. Cargo does not inherit `[patch]` from a dependency, so every app
+# that builds Rune repeats them at its workspace root, pinned to the same source.
+[patch.crates-io]
+wgpu-hal = { path = "../rune-src/vendor/wgpu-hal" }
+naga = { path = "../rune-src/vendor/naga" }
+winit = { path = "../rune-src/vendor/winit" }
+sctk-adwaita = { path = "../rune-src/vendor/sctk-adwaita" }
+parley_engine = { path = "../rune-src/vendor/parley_engine" }
+
+# Dependencies at opt-level 2: layout, text shaping and the GPU stack are unusably slow in a debug
+# build, while this crate stays fast to rebuild.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+lto = "thin"
+
+[dev-dependencies]
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+proptest = "1.12.0"

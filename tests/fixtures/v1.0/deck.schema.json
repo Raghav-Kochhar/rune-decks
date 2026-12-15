@@ -1,0 +1,3462 @@
+{
+  "$defs": {
+    "AgendaItemFile": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "default": "",
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "type": "object"
+    },
+    "AssertFile": {
+      "additionalProperties": false,
+      "properties": {
+        "expr": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expr"
+      ],
+      "type": "object"
+    },
+    "BackgroundFile": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "$ref": "#/$defs/BackgroundKind"
+        },
+        "opacity": {
+          "format": "float",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "BackgroundKind": {
+      "enum": [
+        "none",
+        "dots",
+        "grid",
+        "tint"
+      ],
+      "type": "string"
+    },
+    "BarFile": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "type": "object"
+    },
+    "BentoCellFile": {
+      "additionalProperties": false,
+      "properties": {
+        "col": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "col_span": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pane": {
+          "$ref": "#/$defs/PaneFile"
+        },
+        "row": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "row_span": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "col",
+        "row",
+        "col_span",
+        "row_span",
+        "pane"
+      ],
+      "type": "object"
+    },
+    "CardFile": {
+      "additionalProperties": false,
+      "properties": {
+        "badge": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/DeltaTone",
+          "default": "accent"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "type": "object"
+    },
+    "ChromeMode": {
+      "enum": [
+        "full",
+        "minimal",
+        "none"
+      ],
+      "type": "string"
+    },
+    "ColumnFile": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "field"
+      ],
+      "type": "object"
+    },
+    "DataFile": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/ColumnFile"
+          },
+          "type": "array"
+        },
+        "filter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FilterFile"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "format": {
+          "type": "string"
+        },
+        "fresh_within_secs": {
+          "description": "Fail `deck check` when the data file's mtime is older than this many seconds.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "label_field": {
+          "type": "string"
+        },
+        "limit": {
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pointer": {
+          "type": "string"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/$defs/SeriesSpecFile"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SortFile"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "src": {
+          "type": "string"
+        },
+        "value_field": {
+          "type": "string"
+        },
+        "x": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "src"
+      ],
+      "type": "object"
+    },
+    "DeltaTone": {
+      "enum": [
+        "neutral",
+        "good",
+        "bad",
+        "accent"
+      ],
+      "type": "string"
+    },
+    "DiagramDirection": {
+      "enum": [
+        "lr",
+        "tb"
+      ],
+      "type": "string"
+    },
+    "DiagramEdgeFile": {
+      "additionalProperties": false,
+      "properties": {
+        "bidirectional": {
+          "type": "boolean"
+        },
+        "from": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "style": {
+          "$ref": "#/$defs/EdgeStyle",
+          "default": "solid"
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "type": "object"
+    },
+    "DiagramNodeFile": {
+      "additionalProperties": false,
+      "properties": {
+        "col": {
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "row": {
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "shape": {
+          "$ref": "#/$defs/NodeShape",
+          "default": "box"
+        },
+        "sublabel": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/NodeTone",
+          "default": "neutral"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "type": "object"
+    },
+    "DirectionKind": {
+      "description": "Base layout and text direction for a deck or slide: `auto` follows the first strong\ncharacter of the slide copy (Arabic/Hebrew -> RTL), `rtl` forces a right-to-left artboard\n(mirrored rows/start alignment and RTL paragraph base) and `ltr` forces left-to-right.",
+      "enum": [
+        "auto",
+        "ltr",
+        "rtl"
+      ],
+      "type": "string"
+    },
+    "EdgeStyle": {
+      "enum": [
+        "solid",
+        "dashed"
+      ],
+      "type": "string"
+    },
+    "FilterFile": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "op": {
+          "$ref": "#/$defs/FilterOp"
+        },
+        "value": true
+      },
+      "required": [
+        "field",
+        "op",
+        "value"
+      ],
+      "type": "object"
+    },
+    "FilterOp": {
+      "enum": [
+        "eq",
+        "ne",
+        "lt",
+        "lte",
+        "gt",
+        "gte",
+        "contains"
+      ],
+      "type": "string"
+    },
+    "ImageFit": {
+      "enum": [
+        "contain",
+        "cover"
+      ],
+      "type": "string"
+    },
+    "ItemFile": {
+      "additionalProperties": false,
+      "properties": {
+        "desc": {
+          "type": "string"
+        },
+        "term": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "term",
+        "desc"
+      ],
+      "type": "object"
+    },
+    "KpiItemFile": {
+      "additionalProperties": false,
+      "properties": {
+        "delta": {
+          "default": "",
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/DeltaTone",
+          "default": "neutral"
+        },
+        "trend": {
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "type": "object"
+    },
+    "MatrixItemFile": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/DeltaTone",
+          "default": "accent"
+        },
+        "x": {
+          "format": "float",
+          "type": "number"
+        },
+        "y": {
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "MediaKind": {
+      "enum": [
+        "video",
+        "audio"
+      ],
+      "type": "string"
+    },
+    "MilestoneStatus": {
+      "enum": [
+        "done",
+        "active",
+        "planned"
+      ],
+      "type": "string"
+    },
+    "NodeFile": {
+      "additionalProperties": false,
+      "properties": {
+        "desc": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "desc"
+      ],
+      "type": "object"
+    },
+    "NodeShape": {
+      "enum": [
+        "box",
+        "pill",
+        "cylinder"
+      ],
+      "type": "string"
+    },
+    "NodeTone": {
+      "enum": [
+        "neutral",
+        "accent",
+        "good",
+        "bad"
+      ],
+      "type": "string"
+    },
+    "PaneFile": {
+      "description": "Typed allowlist of compact panes for `split` slides.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "diff": {
+              "type": "boolean"
+            },
+            "filename": {
+              "type": "string"
+            },
+            "highlight": {
+              "items": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "label": {
+              "type": "string"
+            },
+            "lang": {
+              "type": "string"
+            },
+            "type": {
+              "const": "code",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "lang",
+            "code"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/ItemFile"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "bullets",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "items"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/BarFile"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "bars",
+              "type": "string"
+            },
+            "unit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "items"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "labels": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "scatter": {
+              "type": "boolean"
+            },
+            "series": {
+              "items": {
+                "$ref": "#/$defs/SeriesFile"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "line",
+              "type": "string"
+            },
+            "unit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "labels",
+            "series"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "headers": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "rows": {
+              "items": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "table",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "headers",
+            "rows"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "type": {
+              "const": "mermaid",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "source"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alt": {
+              "type": "string"
+            },
+            "asset": {
+              "type": "string"
+            },
+            "fit": {
+              "$ref": "#/$defs/ImageFit",
+              "default": "contain"
+            },
+            "type": {
+              "const": "image",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "asset",
+            "alt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/KpiItemFile"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "kpi_grid",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "items"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "trend": {
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "stat",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "value",
+            "label"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "icon": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "tone": {
+              "$ref": "#/$defs/DeltaTone",
+              "default": "neutral"
+            },
+            "type": {
+              "const": "callout",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "body"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RevealStyle": {
+      "enum": [
+        "instant",
+        "fade_up"
+      ],
+      "type": "string"
+    },
+    "SeriesFile": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "format": "float",
+            "type": "number"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "values"
+      ],
+      "type": "object"
+    },
+    "SeriesSpecFile": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "field"
+      ],
+      "type": "object"
+    },
+    "SideFile": {
+      "additionalProperties": false,
+      "properties": {
+        "rows": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/Tone"
+        }
+      },
+      "required": [
+        "title",
+        "tone",
+        "rows"
+      ],
+      "type": "object"
+    },
+    "SliceFile": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "type": "object"
+    },
+    "SlideFile": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "lead": {
+              "type": "string"
+            },
+            "meta": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "cover",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "lead",
+            "meta"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "lines": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "statement",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "lines",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/ItemFile"
+              },
+              "type": "array"
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reveal": {
+              "items": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "bullets",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "items"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "diff": {
+              "default": false,
+              "type": "boolean"
+            },
+            "filename": {
+              "type": "string"
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "highlight": {
+              "items": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "lang": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reveal": {
+              "items": {
+                "format": "uint",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "code",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "lang",
+            "label",
+            "code",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "left": {
+              "$ref": "#/$defs/SideFile"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "right": {
+              "$ref": "#/$defs/SideFile"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "compare",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "left",
+            "right",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "assert": {
+              "items": {
+                "$ref": "#/$defs/AssertFile"
+              },
+              "type": "array"
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DataFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "headers": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rows": {
+              "items": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "table",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "assert": {
+              "items": {
+                "$ref": "#/$defs/AssertFile"
+              },
+              "type": "array"
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DataFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/BarFile"
+              },
+              "type": "array"
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "bars",
+              "type": "string"
+            },
+            "unit": {
+              "default": "",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "assert": {
+              "items": {
+                "$ref": "#/$defs/AssertFile"
+              },
+              "type": "array"
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DataFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "label_endpoints": {
+              "type": "boolean"
+            },
+            "labels": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scatter": {
+              "default": false,
+              "type": "boolean"
+            },
+            "series": {
+              "items": {
+                "$ref": "#/$defs/SeriesFile"
+              },
+              "type": "array"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "line",
+              "type": "string"
+            },
+            "unit": {
+              "default": "",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alt": {
+              "type": "string"
+            },
+            "asset": {
+              "type": "string"
+            },
+            "fit": {
+              "$ref": "#/$defs/ImageFit",
+              "default": "contain"
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "side": {
+              "default": false,
+              "type": "boolean"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "image",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "asset",
+            "alt",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "type": "string"
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "quote": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "role": {
+              "type": "string"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "quote",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "quote",
+            "author",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "active": {
+              "format": "uint",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/AgendaItemFile"
+              },
+              "type": "array"
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "agenda",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "items",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/TimelineItemFile"
+              },
+              "type": "array"
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "timeline",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "items",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/KpiItemFile"
+              },
+              "type": "array"
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "kpi_grid",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "items",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "direction": {
+              "$ref": "#/$defs/DiagramDirection",
+              "default": "lr"
+            },
+            "edges": {
+              "items": {
+                "$ref": "#/$defs/DiagramEdgeFile"
+              },
+              "type": "array"
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "nodes": {
+              "items": {
+                "$ref": "#/$defs/DiagramNodeFile"
+              },
+              "type": "array"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "diagram",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "nodes",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "tex": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "math",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "tex",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "alt": {
+              "type": "string"
+            },
+            "captions": {
+              "type": "string"
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "kind": {
+              "$ref": "#/$defs/MediaKind",
+              "default": "video"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "poster": {
+              "type": "string"
+            },
+            "src": {
+              "type": "string"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "media",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "waveform": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "src",
+            "alt",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "center_label": {
+              "type": "string"
+            },
+            "center_value": {
+              "type": "string"
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/SliceFile"
+              },
+              "type": "array"
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "donut",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "items",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "labels": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "series": {
+              "items": {
+                "$ref": "#/$defs/SeriesFile"
+              },
+              "type": "array"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "stacked",
+              "type": "string"
+            },
+            "unit": {
+              "default": "",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "labels",
+            "series",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "labels": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "series": {
+              "items": {
+                "$ref": "#/$defs/SeriesFile"
+              },
+              "type": "array"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "area",
+              "type": "string"
+            },
+            "unit": {
+              "default": "",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "labels",
+            "series",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "cols": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rows": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "show_values": {
+              "type": "boolean"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "heatmap",
+              "type": "string"
+            },
+            "unit": {
+              "default": "",
+              "type": "string"
+            },
+            "values": {
+              "items": {
+                "items": {
+                  "format": "float",
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "rows",
+            "cols",
+            "values",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "steps": {
+              "items": {
+                "$ref": "#/$defs/WaterfallStepFile"
+              },
+              "type": "array"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "waterfall",
+              "type": "string"
+            },
+            "unit": {
+              "default": "",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "steps",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source": {
+              "type": "string"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "mermaid",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "source",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "number": {
+              "type": "string"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "section",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "number",
+            "title",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "assert": {
+              "items": {
+                "$ref": "#/$defs/AssertFile"
+              },
+              "type": "array"
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DataFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "trend": {
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "stat",
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "label",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "steps": {
+              "items": {
+                "$ref": "#/$defs/NodeFile"
+              },
+              "type": "array"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "flow",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "kicker",
+            "title",
+            "steps",
+            "note"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "left": {
+              "$ref": "#/$defs/PaneFile"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ratio": {
+              "type": "string"
+            },
+            "right": {
+              "$ref": "#/$defs/PaneFile"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "split",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "left",
+            "right"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "cells": {
+              "items": {
+                "$ref": "#/$defs/BentoCellFile"
+              },
+              "type": "array"
+            },
+            "cols": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rows": {
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "bento",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "cells"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/CardFile"
+              },
+              "type": "array"
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "cards",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "items"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/MatrixItemFile"
+              },
+              "type": "array"
+            },
+            "kicker": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "quadrants": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "const": "matrix_2x2",
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "x_axis": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "y_axis": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "x_axis",
+            "y_axis",
+            "quadrants",
+            "items"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "footnotes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "lead": {
+              "type": "string"
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "style": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StyleFile"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "end",
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "variants": {
+              "additionalProperties": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "lead",
+            "url"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SortFile": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string"
+        },
+        "order": {
+          "$ref": "#/$defs/SortOrder",
+          "default": "asc"
+        }
+      },
+      "required": [
+        "by"
+      ],
+      "type": "object"
+    },
+    "SortOrder": {
+      "enum": [
+        "asc",
+        "desc"
+      ],
+      "type": "string"
+    },
+    "SourceFile": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "slides": {
+          "default": [],
+          "description": "1-based slide numbers; empty means every slide.",
+          "items": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "StyleFile": {
+      "additionalProperties": false,
+      "description": "The validated schema form stored in `DeckFile` and every `SlideFile`.",
+      "properties": {
+        "accent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "background": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BackgroundFile"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chrome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChromeMode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dir": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DirectionKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reveal_style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RevealStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ThemeKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TransitionKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ThemeKind": {
+      "description": "The built-in appearance presets. Agents pick one; they cannot invent colours.",
+      "enum": [
+        "dark",
+        "paper",
+        "light",
+        "high-contrast"
+      ],
+      "type": "string"
+    },
+    "TimelineItemFile": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/MilestoneStatus",
+          "default": "planned"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "title"
+      ],
+      "type": "object"
+    },
+    "Tone": {
+      "enum": [
+        "bad",
+        "good"
+      ],
+      "type": "string"
+    },
+    "TransitionKind": {
+      "enum": [
+        "slide",
+        "fade",
+        "push",
+        "none"
+      ],
+      "type": "string"
+    },
+    "WaterfallKind": {
+      "enum": [
+        "delta",
+        "total"
+      ],
+      "type": "string"
+    },
+    "WaterfallStepFile": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/WaterfallKind",
+          "default": "delta"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "default": 0.0,
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "max_slides": {
+      "description": "An author-chosen limit below the renderer's hard cap, so a team can enforce a length.",
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "default": "1.0",
+      "description": "Schema version string. Legacy decks using integer `\"version\": 1` still load and\ncanonicalize to `\"schema_version\": \"1.0\"`.",
+      "type": "string"
+    },
+    "slides": {
+      "items": {
+        "$ref": "#/$defs/SlideFile"
+      },
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceFile"
+      },
+      "type": "array"
+    },
+    "style": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StyleFile"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Deck-wide style cascade defaults (theme, accent, chrome, background)."
+    },
+    "theme": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vars": {
+      "additionalProperties": true,
+      "description": "Deck-wide variables substituted into `{{name}}` placeholders across every string.",
+      "type": "object"
+    }
+  },
+  "required": [
+    "slides"
+  ],
+  "title": "DeckFile",
+  "type": "object"
+}

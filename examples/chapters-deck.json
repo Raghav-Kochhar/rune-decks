@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "title": "Demo chapters",
+  "theme": "dark",
+  "max_slides": 5,
+  "slides": [
+    {
+      "type": "section",
+      "kicker": "CHAPTER 01",
+      "number": "01",
+      "title": "Layouts that think",
+      "note": "Charts, diagrams, code and data in one JSON contract."
+    },
+    {
+      "type": "section",
+      "kicker": "CHAPTER 02",
+      "number": "02",
+      "title": "Brand kits",
+      "note": "Palettes, logos and contrast gates in one small file."
+    },
+    {
+      "type": "section",
+      "kicker": "CHAPTER 03",
+      "number": "03",
+      "title": "Themes and media",
+      "note": "Dark, high-contrast, video, waveform and captions."
+    },
+    {
+      "type": "section",
+      "kicker": "CHAPTER 04",
+      "number": "04",
+      "title": "Split layouts",
+      "note": "Two panes, a light theme, and every layout in one tour."
+    },
+    {
+      "type": "section",
+      "kicker": "CHAPTER 05",
+      "number": "05",
+      "title": "Make it yours",
+      "note": "Variables, includes, bento grids and per-slide style overrides."
+    }
+  ]
+}

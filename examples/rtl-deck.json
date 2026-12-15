@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "title": "RTL Deck",
+  "theme": "paper",
+  "style": {
+    "dir": "auto"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "id": "cover",
+      "kicker": "عرض عربي",
+      "title": [
+        "عرض تقديمي",
+        "بالعربية"
+      ],
+      "lead": "اتجاه من اليمين إلى اليسار مع English mixed 2026.",
+      "meta": "RTL / 2026"
+    },
+    {
+      "type": "bullets",
+      "id": "bullets",
+      "kicker": "خطوات",
+      "title": "ثلاث خطوات للعرض",
+      "items": [
+        {
+          "term": "الخطوة الأولى",
+          "desc": "اتجاه النص من اليمين إلى اليسار مع [badge:RTL|good] و English و `deck -v`."
+        },
+        {
+          "term": "الخطوة الثانية",
+          "desc": "قائمة نقطية تبدأ من اليمين وتنتهي باليسار بقيمة $E = mc^2$."
+        },
+        {
+          "term": "الخطوة الثالثة",
+          "desc": "دعم العربية والعبرية مع خط DejaVu Sans."
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "id": "statement",
+      "style": {
+        "dir": "rtl"
+      },
+      "lines": [
+        "اتجاه ثابت من اليمين إلى اليسار"
+      ],
+      "note": "Forced RTL direction on this slide."
+    },
+    {
+      "type": "bullets",
+      "id": "hebrew",
+      "style": {
+        "dir": "auto"
+      },
+      "kicker": "עברית",
+      "title": "כותרת בעברית",
+      "items": [
+        {
+          "term": "שלב ראשון",
+          "desc": "טקסט מימין לשמאל עם English mixed."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "شكراً",
+        "لكم"
+      ],
+      "lead": "يعمل الاتجاه تلقائياً.",
+      "url": "rtl-deck.json"
+    }
+  ]
+}

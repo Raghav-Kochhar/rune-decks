@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "title": "Acme Brand Deck",
+  "theme": "brand-kit.json",
+  "slides": [
+    {
+      "type": "cover",
+      "id": "cover",
+      "kicker": "ACME ENGINEERING",
+      "title": [
+        "Decks that look",
+        "like the brand."
+      ],
+      "lead": "One brand kit JSON overrides palette tokens and attaches a logo.",
+      "meta": "theme: brand-kit.json / extends paper"
+    },
+    {
+      "type": "kpi_grid",
+      "id": "kpis",
+      "kicker": "RESULTS",
+      "title": "The brand kit in numbers",
+      "items": [
+        {
+          "value": "4.5:1",
+          "label": "Minimum contrast enforced for brand text",
+          "delta": "WCAG AA",
+          "tone": "good"
+        },
+        {
+          "value": "9",
+          "label": "Palette tokens any kit may override",
+          "delta": "9 palette tokens",
+          "tone": "neutral"
+        },
+        {
+          "value": "22 px",
+          "label": "Default logo height on every slide",
+          "delta": "clamped 12 to 64",
+          "tone": "accent"
+        }
+      ],
+      "note": "Logo placement stays clear of the kicker and title on every layout."
+    },
+    {
+      "type": "code",
+      "id": "code",
+      "kicker": "CONFIG",
+      "title": "A brand kit is a small JSON overlay",
+      "lang": "json",
+      "label": "brand-kit.json",
+      "code": [
+        "{",
+        "  \"schema_version\": \"1.0\",",
+        "  \"name\": \"acme-paper\",",
+        "  \"extends\": \"paper\",",
+        "  \"tokens\": { \"accent\": \"#B45309\" },",
+        "  \"logo\": { \"src\": \"assets/acme-logo.png\" }",
+        "}"
+      ],
+      "note": "Invalid contrast fails deck check before anything renders.",
+      "diff": false,
+      "filename": "brand-kit.json",
+      "highlight": [
+        2,
+        6
+      ]
+    },
+    {
+      "type": "donut",
+      "id": "donut",
+      "kicker": "BRAND PALETTE",
+      "title": "Charts inherit the brand colours",
+      "items": [
+        {
+          "label": "Accent",
+          "value": 42.0
+        },
+        {
+          "label": "Good",
+          "value": 28.0
+        },
+        {
+          "label": "Bad",
+          "value": 18.0
+        },
+        {
+          "label": "Muted",
+          "value": 12.0
+        }
+      ],
+      "center_value": "100%",
+      "center_label": "brand tokens",
+      "note": "Syntax colours still come from the inherited preset."
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "Ship the brand.",
+        "Keep the contract."
+      ],
+      "lead": "Brand kits stay deterministic and contrast-gated.",
+      "url": "examples/brand-kit.json"
+    }
+  ]
+}

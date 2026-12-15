@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "title": "Rune Deck — Everything",
+  "theme": "dark",
+  "max_slides": 8,
+  "slides": [
+    {
+      "type": "cover",
+      "id": "intro",
+      "style": {
+        "theme": "dark",
+        "accent": "#7DD3FC",
+        "chrome": "none",
+        "background": {
+          "kind": "dots",
+          "opacity": 0.12
+        }
+      },
+      "kicker": "RUNE DECK · v1.0",
+      "title": [
+        "Everything.",
+        "One JSON file."
+      ],
+      "lead": "Thirty typed layouts, data-bound charts, native diagrams, media and RTL — validated headlessly and rendered deterministically.",
+      "meta": "30 layouts · 4 themes · vector PDF · HTML · media · RTL"
+    },
+    {
+      "type": "section",
+      "id": "ch-layouts",
+      "style": {
+        "theme": "high-contrast",
+        "chrome": "none"
+      },
+      "kicker": "CHAPTER 01",
+      "number": "01",
+      "title": "Layouts that think",
+      "note": "Typed charts, tables, diagrams, math and code — budget-checked before pixels exist."
+    },
+    {
+      "type": "section",
+      "id": "ch-narrative",
+      "style": {
+        "theme": "paper",
+        "chrome": "none"
+      },
+      "kicker": "CHAPTER 02",
+      "number": "02",
+      "title": "Narrative & precision",
+      "note": "Statements, comparisons, bars, timelines and stats with zero layout drift."
+    },
+    {
+      "type": "section",
+      "id": "ch-compose",
+      "style": {
+        "theme": "light",
+        "chrome": "none"
+      },
+      "kicker": "CHAPTER 03",
+      "number": "03",
+      "title": "Composition & style",
+      "note": "Bento grids, cards, matrices, split panes and per-slide style overrides."
+    },
+    {
+      "type": "section",
+      "id": "ch-media",
+      "style": {
+        "theme": "dark",
+        "accent": "#FBBF24",
+        "chrome": "none",
+        "background": {
+          "kind": "grid",
+          "opacity": 0.07
+        }
+      },
+      "kicker": "CHAPTER 04",
+      "number": "04",
+      "title": "Media & motion",
+      "note": "Video, waveform, captions, transitions, overview, go-to and blackout."
+    },
+    {
+      "type": "section",
+      "id": "ch-brand",
+      "style": {
+        "theme": "paper",
+        "chrome": "none"
+      },
+      "kicker": "CHAPTER 05",
+      "number": "05",
+      "title": "Brand & language",
+      "note": "Custom fonts, logo, palette contrast gates, Arabic and Hebrew RTL."
+    },
+    {
+      "type": "section",
+      "id": "ch-agent",
+      "style": {
+        "theme": "light",
+        "chrome": "none"
+      },
+      "kicker": "CHAPTER 06",
+      "number": "06",
+      "title": "Agent-native by design",
+      "note": "Schema 1.0, strict checks, vector PDF, HTML, bundles and installers."
+    },
+    {
+      "type": "end",
+      "id": "outro",
+      "style": {
+        "theme": "dark",
+        "accent": "#7DD3FC",
+        "chrome": "none",
+        "background": {
+          "kind": "dots",
+          "opacity": 0.12
+        }
+      },
+      "title": [
+        "One file.",
+        "Any deck."
+      ],
+      "lead": "Write JSON. Check it. Present it anywhere.",
+      "url": "RUNE DECK 1.0.0"
+    }
+  ]
+}

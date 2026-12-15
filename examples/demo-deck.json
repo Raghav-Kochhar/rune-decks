@@ -1,0 +1,500 @@
+{
+  "schema_version": "1.0",
+  "title": "Rune Deck - Demo",
+  "theme": "paper",
+  "max_slides": 18,
+  "slides": [
+    {
+      "type": "cover",
+      "id": "cover",
+      "kicker": "RUNE DECK / DEMO",
+      "title": [
+        "A whole deck,",
+        "one JSON file."
+      ],
+      "lead": "Thirty layouts, charts, diagrams, brand kits and media - checked headlessly.",
+      "meta": "deck.json + one deterministic binary"
+    },
+    {
+      "type": "agenda",
+      "id": "agenda",
+      "kicker": "AGENDA",
+      "title": "What this tour shows",
+      "items": [
+        {
+          "title": "Charts",
+          "detail": "Donut, stacked, area, heatmap, waterfall"
+        },
+        {
+          "title": "Diagrams",
+          "detail": "Mermaid sequence, class, state and flow"
+        },
+        {
+          "title": "Code & brands",
+          "detail": "Unified diffs, 16 languages, brand kits"
+        },
+        {
+          "title": "Agent workflow",
+          "detail": "One JSON file, deterministic checks"
+        }
+      ],
+      "note": "Every slide is a typed layout - never freeform coordinates."
+    },
+    {
+      "type": "donut",
+      "id": "donut",
+      "kicker": "SHARE",
+      "title": "Where the render budget goes",
+      "items": [
+        {
+          "label": "Text shaping",
+          "value": 34.0
+        },
+        {
+          "label": "Layout",
+          "value": 26.0
+        },
+        {
+          "label": "Paint",
+          "value": 22.0
+        },
+        {
+          "label": "Input",
+          "value": 12.0
+        },
+        {
+          "label": "Other",
+          "value": 6.0
+        }
+      ],
+      "center_value": "60 fps",
+      "center_label": "steady frame",
+      "note": "Slices cycle through theme colours and list exact percentages."
+    },
+    {
+      "type": "stacked",
+      "id": "stacked",
+      "kicker": "COMPOSITION",
+      "title": "Quarterly revenue by region",
+      "unit": "M",
+      "labels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "series": [
+        {
+          "label": "North",
+          "values": [
+            12.0,
+            15.0,
+            18.0,
+            21.0
+          ]
+        },
+        {
+          "label": "Europe",
+          "values": [
+            9.0,
+            11.0,
+            13.0,
+            15.0
+          ]
+        },
+        {
+          "label": "Asia",
+          "values": [
+            6.0,
+            8.0,
+            11.0,
+            14.0
+          ]
+        }
+      ],
+      "note": "Stacked bars keep declaration order from the bottom up with totals on top."
+    },
+    {
+      "type": "area",
+      "id": "area",
+      "kicker": "TREND",
+      "title": "Weekly active agents",
+      "unit": "k",
+      "labels": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6"
+      ],
+      "series": [
+        {
+          "label": "Builds",
+          "values": [
+            4.0,
+            6.0,
+            5.0,
+            9.0,
+            12.0,
+            15.0
+          ]
+        },
+        {
+          "label": "Reviews",
+          "values": [
+            2.0,
+            3.0,
+            5.0,
+            6.0,
+            8.0,
+            11.0
+          ]
+        }
+      ],
+      "note": "Filled areas share one y-scale, markers and a 5% horizontal inset."
+    },
+    {
+      "type": "heatmap",
+      "id": "heatmap",
+      "kicker": "DISTRIBUTION",
+      "title": "Latency by region and hour",
+      "rows": [
+        "North",
+        "Europe",
+        "Asia",
+        "South"
+      ],
+      "cols": [
+        "00",
+        "06",
+        "12",
+        "18"
+      ],
+      "values": [
+        [
+          12.0,
+          18.0,
+          24.0,
+          16.0
+        ],
+        [
+          10.0,
+          14.0,
+          20.0,
+          15.0
+        ],
+        [
+          22.0,
+          26.0,
+          31.0,
+          28.0
+        ],
+        [
+          15.0,
+          19.0,
+          22.0,
+          17.0
+        ]
+      ],
+      "unit": "ms",
+      "show_values": true,
+      "note": "Cell fill interpolates panel to accent; ink flips for contrast."
+    },
+    {
+      "type": "waterfall",
+      "id": "waterfall",
+      "kicker": "BRIDGE",
+      "title": "From last quarter to this one",
+      "unit": "k",
+      "steps": [
+        {
+          "label": "Start",
+          "value": 120.0,
+          "kind": "total"
+        },
+        {
+          "label": "New logos",
+          "value": 34.0,
+          "kind": "delta"
+        },
+        {
+          "label": "Expansion",
+          "value": 18.0,
+          "kind": "delta"
+        },
+        {
+          "label": "Churn",
+          "value": -22.0,
+          "kind": "delta"
+        },
+        {
+          "label": "Downgrades",
+          "value": -9.0,
+          "kind": "delta"
+        },
+        {
+          "label": "End",
+          "value": 141.0,
+          "kind": "total"
+        }
+      ],
+      "note": "Totals anchor to zero; deltas float from the running total with connectors."
+    },
+    {
+      "type": "mermaid",
+      "id": "sequence",
+      "kicker": "DIAGRAM",
+      "title": "Request lifecycle",
+      "source": "sequenceDiagram\n  autonumber\n  participant U as User\n  participant A as API\n  participant Q as Queue\n  U->>A: POST /decks\n  A->>Q: enqueue build\n  Note over A,Q: jobs run off the request\n  Q-->>A: build done\n  A-->>U: 201 Created",
+      "note": "Mermaid sequenceDiagram renders natively through rune-mermaid."
+    },
+    {
+      "type": "mermaid",
+      "id": "entities",
+      "kicker": "DIAGRAM",
+      "title": "Domain model",
+      "source": "classDiagram\n  class Order {\n    +id: UUID\n    +total: Money\n    +pay()\n  }\n  class Customer {\n    +name: String\n    +email: String\n  }\n  class LineItem {\n    +sku: String\n    +qty: int\n  }\n  Customer \"1\" --> \"*\" Order : places\n  Order *-- LineItem : contains",
+      "note": "Mermaid class and entity diagrams render natively through rune-mermaid."
+    },
+    {
+      "type": "diagram",
+      "id": "diagram",
+      "kicker": "FLOW",
+      "title": "Build pipeline",
+      "direction": "lr",
+      "nodes": [
+        {
+          "id": "deck",
+          "label": "Deck",
+          "shape": "box",
+          "tone": "neutral"
+        },
+        {
+          "id": "parse",
+          "label": "Parse",
+          "shape": "pill",
+          "tone": "neutral"
+        },
+        {
+          "id": "validate",
+          "label": "Validate",
+          "shape": "box",
+          "tone": "neutral"
+        },
+        {
+          "id": "render",
+          "label": "Render",
+          "shape": "box",
+          "tone": "accent"
+        },
+        {
+          "id": "report",
+          "label": "Report",
+          "shape": "box",
+          "tone": "bad"
+        }
+      ],
+      "edges": [
+        {
+          "from": "deck",
+          "to": "parse",
+          "style": "solid"
+        },
+        {
+          "from": "parse",
+          "to": "validate",
+          "style": "solid"
+        },
+        {
+          "from": "validate",
+          "to": "render",
+          "label": "pass",
+          "style": "solid"
+        },
+        {
+          "from": "validate",
+          "to": "report",
+          "label": "fail",
+          "style": "dashed"
+        }
+      ],
+      "note": "Nodes, tones and edge styles are typed JSON - no freeform coordinates."
+    },
+    {
+      "type": "math",
+      "id": "math",
+      "kicker": "LATEX SUBSET",
+      "title": "Scaled dot-product attention",
+      "tex": "\\text{Attention}(Q,K,V) = \\text{softmax}(\\frac{QK^T}{\\sqrt{d_k}})V",
+      "note": "Fractions, radical, superscripts and Greek render as native elements."
+    },
+    {
+      "type": "code",
+      "id": "diff",
+      "kicker": "REVIEW",
+      "title": "Unified diffs get line numbers and hunks",
+      "lang": "rust",
+      "label": "rust",
+      "code": [
+        "--- a/src/player.rs",
+        "+++ b/src/player.rs",
+        "@@ -12,5 +12,6 @@ fn tick(&mut self) {",
+        "     let dt = now - self.last;",
+        "-    self.elapsed += dt;",
+        "+    if !self.paused {",
+        "+        self.elapsed += dt;",
+        "+    }",
+        "     self.last = now;"
+      ],
+      "note": "Old and new line numbers, hunk separators and tinted rows.",
+      "diff": true,
+      "filename": "src/player.rs"
+    },
+    {
+      "type": "code",
+      "id": "go",
+      "style": {
+        "reveal_style": "fade_up"
+      },
+      "kicker": "HIGHLIGHT",
+      "title": "Go and fifteen other languages",
+      "lang": "go",
+      "label": "go",
+      "code": [
+        "package main",
+        "",
+        "import \"fmt\"",
+        "",
+        "func main() {",
+        "    // exported names and raw strings",
+        "    fmt.Println(`hello, agents`)",
+        "}"
+      ],
+      "note": "Code slides reveal rows without reflow and keep syntax colour.",
+      "diff": false,
+      "reveal": [
+        4,
+        7
+      ],
+      "filename": "cmd/worker/main.go",
+      "highlight": [
+        3,
+        8
+      ]
+    },
+    {
+      "type": "table",
+      "id": "data-table",
+      "kicker": "DATA-BOUND",
+      "title": "Top quantizations by throughput",
+      "data": {
+        "src": "data/bench.csv",
+        "sort": {
+          "by": "tok_s",
+          "order": "desc"
+        },
+        "limit": 3,
+        "filter": {
+          "field": "vram_gb",
+          "op": "lte",
+          "value": 6.0
+        },
+        "columns": [
+          {
+            "field": "quant",
+            "label": "Quant"
+          },
+          {
+            "field": "vram_gb",
+            "label": "VRAM",
+            "format": "{:.1f} GB"
+          },
+          {
+            "field": "tok_s",
+            "label": "Speed",
+            "format": "{:.0f} tok/s"
+          }
+        ]
+      },
+      "note": "Rows resolve from examples/data/bench.csv when the deck loads."
+    },
+    {
+      "type": "kpi_grid",
+      "id": "kpis",
+      "kicker": "CONTRACT",
+      "title": "What the same check enforces",
+      "items": [
+        {
+          "value": "30",
+          "label": "Typed layouts with budgets",
+          "delta": "+7 layouts",
+          "tone": "good",
+          "icon": "layout-grid"
+        },
+        {
+          "value": "16",
+          "label": "Languages with syntax colour",
+          "delta": "unified diff",
+          "tone": "neutral",
+          "icon": "code"
+        },
+        {
+          "value": "4.5:1",
+          "label": "Minimum brand contrast",
+          "delta": "WCAG AA",
+          "tone": "accent",
+          "icon": "shield-check"
+        }
+      ],
+      "note": "Layouts, languages and brand contrast are enforced before a slide renders."
+    },
+    {
+      "type": "quote",
+      "id": "quote",
+      "kicker": "FROM THE FIELD",
+      "quote": [
+        "The best slide is the one",
+        "an agent can verify."
+      ],
+      "author": "Rune Deck",
+      "role": "Design principle",
+      "note": "Short quotes step up to a larger display tier."
+    },
+    {
+      "type": "flow",
+      "id": "flow",
+      "kicker": "THE LOOP",
+      "title": "From prompt to pixels",
+      "steps": [
+        {
+          "name": "Write",
+          "desc": "deck.json"
+        },
+        {
+          "name": "Check",
+          "desc": "budgets + geometry"
+        },
+        {
+          "name": "Build",
+          "desc": "PNG, PDF, video"
+        },
+        {
+          "name": "Present",
+          "desc": "one native window"
+        }
+      ],
+      "note": "The agent edits JSON; the contract keeps every slide inside its frame."
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "One file.",
+        "Any deck."
+      ],
+      "lead": "Agents write JSON. Rune renders it anywhere.",
+      "url": "docs/demo.mp4"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "name": "acme-paper",
+  "footer_label": "ACME ENGINEERING",
+  "extends": "paper",
+  "tokens": {
+    "bg": "#FAF6EF",
+    "panel": "#FFFFFF",
+    "accent": "#B45309",
+    "text": "#1C1917",
+    "muted": "#57534E",
+    "line": "#E7E0D5",
+    "dim": "#78716C",
+    "good": "#15803D",
+    "bad": "#B91C1C"
+  },
+  "logo": {
+    "src": "assets/acme-logo.png",
+    "max_height_px": 22,
+    "show_on_cover": true
+  },
+  "fonts": {
+    "display": "assets/geist.ttf",
+    "body": "assets/geist.ttf",
+    "mono": "assets/geist-mono.ttf"
+  }
+}

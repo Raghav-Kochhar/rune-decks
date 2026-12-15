@@ -1,0 +1,10 @@
+{
+  "type": "end",
+  "id": "end",
+  "title": [
+    "Make it",
+    "yours."
+  ],
+  "lead": "{{org}} · {{release}} · one deck.json",
+  "url": "examples/customize-deck.json"
+}

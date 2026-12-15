@@ -1,0 +1,456 @@
+{
+  "schema_version": "1.0",
+  "title": "Rune Deck — Showcase",
+  "theme": "paper",
+  "max_slides": 18,
+  "sources": [
+    {
+      "label": "Rune 9c93bd2 · one deterministic engine",
+      "slides": [
+        6,
+        15
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "notes": "Welcome. Everything in this deck is one typed JSON file rendered by the same deterministic engine.",
+      "id": "cover",
+      "kicker": "RUNE DECK / SHOWCASE",
+      "title": [
+        "A whole deck,",
+        "one JSON file."
+      ],
+      "lead": "Thirty typed layouts, charts, diagrams, images and data — one deck.json, checked headlessly.",
+      "meta": "deck.json · 30 layouts · one deterministic binary"
+    },
+    {
+      "type": "agenda",
+      "notes": "Four chapters: content, diagrams and data, narrative, and agent ergonomics.",
+      "id": "agenda",
+      "kicker": "AGENDA",
+      "title": "What this deck proves",
+      "items": [
+        {
+          "title": "Content",
+          "detail": "Text, code, tables, charts, images"
+        },
+        {
+          "title": "Diagrams & data",
+          "detail": "Layered graphs and live CSV binding"
+        },
+        {
+          "title": "Narrative",
+          "detail": "Quotes, timelines, KPIs and stats"
+        },
+        {
+          "title": "Agent ergonomics",
+          "detail": "One JSON file, deterministic checks"
+        }
+      ],
+      "note": "Every slide is a typed layout — never freeform coordinates."
+    },
+    {
+      "type": "statement",
+      "notes": "The core idea: no editor, no drag handles, just a typed file.",
+      "id": "statement",
+      "lines": [
+        "No editor. No drag handles.",
+        "Just a typed file that renders."
+      ],
+      "note": "The same instance stream draws the window, the PNG, the PDF and this video."
+    },
+    {
+      "type": "bullets",
+      "notes": "Advance three times: rich text, reveal steps, footnotes and citations.",
+      "id": "bullets",
+      "footnotes": [
+        "Footnotes render in the footer, in place of the brand line."
+      ],
+      "style": {
+        "reveal_style": "fade_up"
+      },
+      "kicker": "THE SURFACE",
+      "title": "What an agent can write",
+      "items": [
+        {
+          "term": "Rich text",
+          "desc": "**Bold**, `code`, _italic_ and [links](https://rune.dev) inside body copy."
+        },
+        {
+          "term": "Reveal steps",
+          "desc": "Bullets and code lines appear one press at a time, without reflow."
+        },
+        {
+          "term": "Footnotes",
+          "desc": "A `[^1]` marker becomes a superscript and an entry in the footer.[^1]"
+        },
+        {
+          "term": "Citations",
+          "desc": "Deck-level sources attach provenance to the slides they support."
+        }
+      ],
+      "reveal": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "section",
+      "notes": "Section divider.",
+      "id": "part-one",
+      "kicker": "PART ONE",
+      "number": "01",
+      "title": "Content, without coordinates",
+      "note": "Eleven layouts for words, numbers, code and images."
+    },
+    {
+      "type": "code",
+      "notes": "Two reveals: the first two lines, then four, then the whole function. Diff mode keeps Rust syntax colour.",
+      "id": "code",
+      "kicker": "CODE WITH CONTEXT",
+      "title": "Diff mode keeps syntax colour",
+      "lang": "rust",
+      "label": "diff",
+      "code": [
+        " fn render(line: &str) -> Pixels {",
+        "-    legacy_draw(line);",
+        "+    vector_shape(line);",
+        "     commit_frame();",
+        " }"
+      ],
+      "note": "Reveal the first two lines, then complete the function.",
+      "diff": true,
+      "reveal": [
+        2,
+        4
+      ],
+      "filename": "src/render.rs",
+      "highlight": [
+        2,
+        3
+      ]
+    },
+    {
+      "type": "compare",
+      "id": "compare",
+      "kicker": "THE TRADE",
+      "title": "Typed layouts versus blank canvases",
+      "left": {
+        "title": "Blank canvas",
+        "tone": "bad",
+        "rows": [
+          "Pixel coordinates drift",
+          "Every author invents a grid",
+          "Checks are after-the-fact"
+        ]
+      },
+      "right": {
+        "title": "Typed deck",
+        "tone": "good",
+        "rows": [
+          "Layouts own their budgets",
+          "One schema, one audit",
+          "Contract runs on every reveal"
+        ]
+      },
+      "note": "Agents get constraints; the renderer keeps the taste."
+    },
+    {
+      "type": "table",
+      "notes": "This table has no inline rows; it resolves from examples/data/bench.csv at load time.",
+      "id": "data-table",
+      "kicker": "DATA-BOUND",
+      "title": "Top quantizations by throughput",
+      "data": {
+        "src": "data/bench.csv",
+        "sort": {
+          "by": "tok_s",
+          "order": "desc"
+        },
+        "limit": 3,
+        "filter": {
+          "field": "vram_gb",
+          "op": "lte",
+          "value": 6.0
+        },
+        "columns": [
+          {
+            "field": "quant",
+            "label": "Quant"
+          },
+          {
+            "field": "vram_gb",
+            "label": "VRAM",
+            "format": "{:.1f} GB"
+          },
+          {
+            "field": "tok_s",
+            "label": "Speed",
+            "format": "{:.0f} tok/s"
+          }
+        ]
+      },
+      "note": "Rows resolve from examples/data/bench.csv when the deck loads."
+    },
+    {
+      "type": "bars",
+      "id": "bars",
+      "kicker": "MEASURED",
+      "title": "Where a frame goes",
+      "unit": "ms",
+      "items": [
+        {
+          "label": "Layout",
+          "value": 4.0
+        },
+        {
+          "label": "Paint",
+          "value": 6.0
+        },
+        {
+          "label": "GPU",
+          "value": 8.0
+        },
+        {
+          "label": "Present",
+          "value": 2.0
+        }
+      ],
+      "note": "Bars are vector rectangles with audited label widths."
+    },
+    {
+      "type": "line",
+      "notes": "Endpoint labels sit beside the last markers; the footnote replaces the brand line.",
+      "id": "line",
+      "footnotes": [
+        "Measured on Intel UHD at 1280x720, 1.5x scale."
+      ],
+      "kicker": "TREND",
+      "title": "Cold start falls every release",
+      "unit": "ms",
+      "labels": [
+        "0.8",
+        "0.9",
+        "1.0",
+        "1.1"
+      ],
+      "series": [
+        {
+          "label": "p50",
+          "values": [
+            48.0,
+            39.0,
+            31.0,
+            24.0
+          ]
+        },
+        {
+          "label": "p99",
+          "values": [
+            126.0,
+            101.0,
+            84.0,
+            63.0
+          ]
+        }
+      ],
+      "scatter": false,
+      "label_endpoints": true,
+      "note": "Two series, four releases, one deterministic vector path.[^1]"
+    },
+    {
+      "type": "image",
+      "notes": "The image is a frame rendered by this same binary earlier.",
+      "id": "image",
+      "kicker": "IMAGES",
+      "title": "One frame",
+      "asset": "assets/line.png",
+      "alt": "A rendered line chart slide",
+      "fit": "contain",
+      "side": true,
+      "note": "The same binary, one frame at a time."
+    },
+    {
+      "type": "quote",
+      "id": "quote",
+      "kicker": "FROM THE FIELD",
+      "quote": [
+        "The best slide is the one",
+        "an agent can verify."
+      ],
+      "author": "Rune Deck",
+      "role": "Design principle",
+      "note": "Short quotes step up to a larger display tier."
+    },
+    {
+      "type": "timeline",
+      "id": "timeline",
+      "kicker": "ROADMAP",
+      "title": "H1 shipping milestones",
+      "items": [
+        {
+          "date": "JAN",
+          "title": "Polish sprint",
+          "detail": "Charts, tables, diffs",
+          "status": "done"
+        },
+        {
+          "date": "FEB",
+          "title": "Diagrams",
+          "detail": "Layered DAG layout",
+          "status": "active"
+        },
+        {
+          "date": "MAR",
+          "title": "Data binding",
+          "detail": "CSV and JSON sources",
+          "status": "planned"
+        }
+      ],
+      "note": "Three to six milestones with done, active and planned states."
+    },
+    {
+      "type": "kpi_grid",
+      "id": "kpis",
+      "kicker": "SCORECARD",
+      "title": "Q4 operational metrics",
+      "items": [
+        {
+          "value": "99.95%",
+          "label": "Uptime",
+          "delta": "+0.2 pp",
+          "tone": "good",
+          "trend": [
+            99.7,
+            99.8,
+            99.85,
+            99.9,
+            99.95
+          ]
+        },
+        {
+          "value": "38 ms",
+          "label": "p99 cold start",
+          "delta": "-62%",
+          "tone": "good"
+        },
+        {
+          "value": "$1.42",
+          "label": "Cost per 1M tokens",
+          "delta": "-18%",
+          "tone": "accent"
+        }
+      ],
+      "note": "Two to four metric cards with delta pills and optional sparklines."
+    },
+    {
+      "type": "diagram",
+      "notes": "Declarative architecture diagram: nodes, tones, shapes, dashed bidirectional edge.",
+      "id": "diagram",
+      "kicker": "ARCHITECTURE",
+      "title": "Inference request lifecycle",
+      "direction": "lr",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Client",
+          "shape": "pill",
+          "tone": "neutral"
+        },
+        {
+          "id": "router",
+          "label": "Router",
+          "sublabel": "p99 4ms",
+          "shape": "box",
+          "tone": "accent"
+        },
+        {
+          "id": "worker",
+          "label": "Worker",
+          "shape": "box",
+          "tone": "neutral"
+        },
+        {
+          "id": "cache",
+          "label": "KV cache",
+          "shape": "cylinder",
+          "tone": "good"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "router",
+          "label": "gRPC",
+          "style": "solid"
+        },
+        {
+          "from": "router",
+          "to": "worker",
+          "label": "batch",
+          "style": "solid"
+        },
+        {
+          "from": "worker",
+          "to": "cache",
+          "label": "read/write",
+          "style": "dashed",
+          "bidirectional": true
+        }
+      ],
+      "note": "Deterministic layered layout with labels above each arrow."
+    },
+    {
+      "type": "stat",
+      "id": "stat",
+      "value": "30",
+      "label": "typed layouts, one contract",
+      "note": "Every layout has a budget, a renderer and a check on every reveal state.",
+      "trend": [
+        8.0,
+        10.0,
+        12.0,
+        13.0,
+        18.0
+      ]
+    },
+    {
+      "type": "flow",
+      "id": "flow",
+      "kicker": "THE LOOP",
+      "title": "From prompt to pixels",
+      "steps": [
+        {
+          "name": "Write",
+          "desc": "deck.json"
+        },
+        {
+          "name": "Check",
+          "desc": "budgets + geometry"
+        },
+        {
+          "name": "Build",
+          "desc": "PNG, PDF, HTML"
+        },
+        {
+          "name": "Present",
+          "desc": "one native window"
+        }
+      ],
+      "note": "The agent edits JSON; the contract keeps every slide inside its frame."
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "One file.",
+        "Any deck."
+      ],
+      "lead": "Write JSON. Check it. Present it anywhere.",
+      "url": "docs/catalogue.md"
+    }
+  ]
+}

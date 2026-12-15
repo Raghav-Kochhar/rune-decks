@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "title": "Inline Math Demo",
+  "theme": "paper",
+  "slides": [
+    {
+      "type": "bullets",
+      "id": "inline",
+      "kicker": "INLINE MATH",
+      "title": "Inline $E = mc^2$ math **in flow**",
+      "items": [
+        {
+          "term": "Energy",
+          "desc": "Einstein's $E = mc^2$ and Greek $\\alpha + \\beta$ stay in the sentence."
+        },
+        {
+          "term": "Attention",
+          "desc": "Scaled dot-product $\\frac{QK^T}{\\sqrt{d_k}}$ with $\\mathbb{R}^n$ and $x_i^2$."
+        },
+        {
+          "term": "Literal",
+          "desc": "Costs \\$5 and code spans like `$x^2$` stay literal."
+        }
+      ]
+    },
+    {
+      "type": "math",
+      "id": "display",
+      "kicker": "BLOCK MATH",
+      "title": "Display math alongside inline copy",
+      "tex": "\\frac{QK^T}{\\sqrt{d_k}}",
+      "note": "Block math uses native vector shapes; inline $\\frac{QK^T}{\\sqrt{d_k}}$ uses STIX Two Math."
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "Math in flow.",
+        "No images required."
+      ],
+      "lead": "Inline $E = mc^2$ stays selectable copy and vector type.",
+      "url": "examples/inline-math-deck.json"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "title": "Exec Deck",
+  "theme": "paper",
+  "max_slides": 6,
+  "slides": [
+    {
+      "type": "cover",
+      "notes": "Open on the point: these are typed layouts, not positioned shapes.",
+      "id": "cover",
+      "kicker": "EXEC DECK / SAMPLE",
+      "title": [
+        "The executive",
+        "layout pack."
+      ],
+      "lead": "Agenda, quote, timeline and KPI grid in one deterministic JSON file.",
+      "meta": "{{slide_count}} slides · {{theme}} theme · theme-aware"
+    },
+    {
+      "type": "agenda",
+      "id": "agenda",
+      "kicker": "AGENDA",
+      "title": "Three things to cover",
+      "items": [
+        {
+          "title": "Polish",
+          "detail": "Charts, tables, diffs and chrome"
+        },
+        {
+          "title": "Diagrams",
+          "detail": "Declarative architecture and flows"
+        },
+        {
+          "title": "Data binding",
+          "detail": "Tables and charts straight from CSV"
+        }
+      ],
+      "active": 1,
+      "note": "One highlighted item; reuse the same slide as a section marker."
+    },
+    {
+      "type": "quote",
+      "id": "quote",
+      "kicker": "FROM THE FIELD",
+      "quote": [
+        "The best slide is the one",
+        "an agent can verify."
+      ],
+      "author": "Ada Lovelace",
+      "role": "First programmer",
+      "note": "A pull quote, its attribution and one line of context."
+    },
+    {
+      "type": "timeline",
+      "id": "timeline",
+      "kicker": "ROADMAP",
+      "title": "H1 shipping milestones",
+      "items": [
+        {
+          "date": "JAN",
+          "title": "Polish sprint",
+          "detail": "Charts, tables, diffs",
+          "status": "done"
+        },
+        {
+          "date": "FEB",
+          "title": "Diagrams",
+          "detail": "Layered DAG layout",
+          "status": "active"
+        },
+        {
+          "date": "MAR",
+          "title": "Data binding",
+          "detail": "CSV and JSON sources",
+          "status": "planned"
+        }
+      ],
+      "note": "Three to six milestones with done, active and planned states."
+    },
+    {
+      "type": "kpi_grid",
+      "id": "kpis",
+      "kicker": "SCORECARD",
+      "title": "Q4 operational metrics",
+      "items": [
+        {
+          "value": "99.95%",
+          "label": "Uptime",
+          "delta": "+0.2 pp",
+          "tone": "good",
+          "trend": [
+            99.7,
+            99.8,
+            99.85,
+            99.9,
+            99.95
+          ]
+        },
+        {
+          "value": "38 ms",
+          "label": "p99 cold start",
+          "delta": "-62%",
+          "tone": "good"
+        },
+        {
+          "value": "$1.42",
+          "label": "Cost per 1M tokens",
+          "delta": "-18%",
+          "tone": "accent"
+        }
+      ],
+      "note": "Two to four metric cards with delta pills and optional sparklines."
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "Every deck type,",
+        "one file."
+      ],
+      "lead": "Agents write JSON. Rune renders it anywhere.",
+      "url": "docs/catalogue.md"
+    }
+  ]
+}

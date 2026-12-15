@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "title": "Expanded Diagrams",
+  "theme": "paper",
+  "slides": [
+    {
+      "type": "cover",
+      "id": "cover",
+      "kicker": "DECK",
+      "title": [
+        "Diagram types,",
+        "one fence"
+      ],
+      "lead": "Every Mermaid block renders through rune-mermaid, with no web view.",
+      "meta": "Markdown import  /  deck.json"
+    },
+    {
+      "type": "mermaid",
+      "id": "request-lifecycle",
+      "kicker": "REQUEST",
+      "title": "Request lifecycle",
+      "source": "sequenceDiagram\n  autonumber\n  participant U as User\n  participant A as API\n  participant Q as Queue\n  U->>A: POST /decks\n  A->>Q: enqueue build\n  Note over A,Q: jobs run off the request\n  Q-->>A: build done\n  A-->>U: 201 Created",
+      "note": ""
+    },
+    {
+      "type": "mermaid",
+      "id": "build-states",
+      "kicker": "BUILD",
+      "title": "Build states",
+      "source": "stateDiagram-v2\n  [*] --> Queued\n  Queued --> Running : start\n  Running --> Shipped : pass\n  Running --> Failed : fail\n  Shipped --> [*]\n  Failed --> [*]",
+      "note": ""
+    },
+    {
+      "type": "statement",
+      "id": "one-renderer",
+      "lines": [
+        "Every diagram type shares one",
+        "native renderer and one theme."
+      ],
+      "note": ""
+    },
+    {
+      "type": "mermaid",
+      "id": "domain-model",
+      "kicker": "DOMAIN",
+      "title": "Domain model",
+      "source": "classDiagram\n  class Order {\n    +id: UUID\n    +total: Money\n    +pay()\n  }\n  class Customer {\n    +name: String\n    +email: String\n  }\n  class LineItem {\n    +sku: String\n    +qty: int\n  }\n  Customer \"1\" --> \"*\" Order : places\n  Order *-- LineItem : contains",
+      "note": ""
+    },
+    {
+      "type": "mermaid",
+      "id": "data-model",
+      "kicker": "DATA",
+      "title": "Data model",
+      "source": "erDiagram\n  CUSTOMER ||--o{ ORDER : places\n  ORDER ||--|{ LINE_ITEM : contains\n  CUSTOMER {\n    string name\n    string email\n  }\n  ORDER {\n    int id PK\n    date placed_at\n  }\n  LINE_ITEM {\n    string sku\n    int quantity\n  }",
+      "note": ""
+    },
+    {
+      "type": "statement",
+      "id": "still-one-fence",
+      "lines": [
+        "No scripts, no web view and no",
+        "separate assets."
+      ],
+      "note": ""
+    },
+    {
+      "type": "mermaid",
+      "id": "language-share",
+      "kicker": "LANGUAGE",
+      "title": "Language share",
+      "source": "pie title Language share\n  \"Rust\" : 55\n  \"Python\" : 30\n  \"Other\" : 15",
+      "note": ""
+    },
+    {
+      "type": "mermaid",
+      "id": "build-pipeline",
+      "kicker": "BUILD",
+      "title": "Build pipeline",
+      "source": "flowchart LR\n  A[Deck] --> B(Parse)\n  B --> C{Validate}\n  C -->|pass| D[Render]\n  C -->|fail| E[Report]",
+      "note": ""
+    },
+    {
+      "type": "end",
+      "id": "end",
+      "title": [
+        "One fence,",
+        "every diagram."
+      ],
+      "lead": "Mermaid renders natively and stays inside the frame.",
+      "url": "docs/catalogue.md"
+    }
+  ]
+}
